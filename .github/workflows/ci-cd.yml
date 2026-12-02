@@ -33,14 +33,14 @@ jobs:
       - name: Wait for web service and run smoke tests
         run: |
           for i in $(seq 1 30); do
-            if curl -fsS http://localhost:8000/ > /tmp/home.html; then
+            if curl -fsSL http://localhost:8000/ > /tmp/home.html; then
               break
             fi
             sleep 2
           done
 
           grep -q "Paws" /tmp/home.html
-          curl -fsS -I http://localhost:8000/uploads/product-1.png | grep -qi "200 OK"
+          curl -fsSL -o /dev/null http://localhost:8000/uploads/product-1.png
 
           LOGIN_RESP=$(curl -fsS -X POST http://localhost:8000/api/auth/login \
             -H "Content-Type: application/json" \
