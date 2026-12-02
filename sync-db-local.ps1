@@ -16,7 +16,8 @@ if (-not (Test-Path -LiteralPath $KeyPath)) {
 $dumpFile = Join-Path $env:TEMP "petshop_db_sync.sql"
 
 Write-Host "Đang kéo dữ liệu từ AWS ($ServerIp)..." -ForegroundColor Cyan
-ssh -i $KeyPath "$SshUser@$ServerIp" "cd $RemoteDir && sudo docker compose -f docker-compose.prod.yml exec -T db mysqldump --default-character-set=utf8mb4 --single-transaction -uroot -p123456 petshop_db" | Out-File -FilePath $dumpFile -Encoding utf8
+$sqlLines = ssh -i $KeyPath "$SshUser@$ServerIp" "cd $RemoteDir && sudo docker compose -f docker-compose.prod.yml exec -T db mysqldump --default-character-set=utf8mb4 --single-transaction -uroot -p123456 petshop_db"
+[System.IO.File]::WriteAllText($dumpFile, ($sqlLines -join "`n"), (New-Object System.Text.UTF8Encoding $false))
 
 Write-Host "Đang nạp vào Database local (pho_cafe-db-1)..." -ForegroundColor Cyan
 docker cp $dumpFile pho_cafe-db-1:/tmp/petshop_db_sync.sql
