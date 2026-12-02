@@ -50,10 +50,62 @@ class User
         $stmt->execute([$username]);
         $user = $stmt->fetch();
 
-        if (!$user || !password_verify($password, $user['passwordHash'])) {
+        if (!$user) {
             return ['success' => false, 'message' => 'Tên đăng nhập hoặc mật khẩu không đúng.'];
         }
 
+        if (empty($user['passwordHash'])) {
+            return ['success' => false, 'message' => 'Tài khoản này sử dụng đăng nhập Google. Vui lòng bấm Đăng nhập bằng Google.'];
+        }
+
+        if (!password_verify($password, $user['passwordHash'])) {
+            return ['success' => false, 'message' => 'Tên đăng nhập hoặc mật khẩu không đúng.'];
+        }
+
+        return $this->issueAuthResult($user);
+    }
+
+    /**
+     * Đăng nhập / tự động đăng ký bằng Google (1-click, email đã được Google xác thực)
+     */
+    public function loginWithGoogle(string $googleId, string $email, string $fullName): array
+    {
+        $stmt = $this->db->prepare("SELECT * FROM User WHERE googleId = ?");
+        $stmt->execute([$googleId]);
+        $user = $stmt->fetch();
+
+        if (!$user) {
+            $stmt = $this->db->prepare("SELECT * FROM User WHERE email = ?");
+            $stmt->execute([$email]);
+            $user = $stmt->fetch();
+
+            if ($user) {
+                $upd = $this->db->prepare("UPDATE User SET googleId = ? WHERE userId = ?");
+                $upd->execute([$googleId, $user['userId']]);
+                $user['googleId'] = $googleId;
+            } else {
+                $username = $this->generateUniqueUsername($email);
+                $displayName = trim($fullName) !== '' ? trim($fullName) : $username;
+
+                $ins = $this->db->prepare(
+                    "INSERT INTO User (username, passwordHash, googleId, email, fullName, role) VALUES (?, NULL, ?, ?, ?, 'user')"
+                );
+                if (!$ins->execute([$username, $googleId, $email, $displayName])) {
+                    return ['success' => false, 'message' => 'Không thể tạo tài khoản Google, vui lòng thử lại.'];
+                }
+
+                $userId = (int)$this->db->lastInsertId();
+                $stmt = $this->db->prepare("SELECT * FROM User WHERE userId = ?");
+                $stmt->execute([$userId]);
+                $user = $stmt->fetch();
+            }
+        }
+
+        return $this->issueAuthResult($user);
+    }
+
+    private function issueAuthResult(array $user): array
+    {
         $token = JWT::encode([
             'userId' => (int)$user['userId'],
             'role' => $user['role'],
@@ -66,6 +118,27 @@ class User
             'token' => $token,
             'user' => $user,
         ];
+    }
+
+    private function generateUniqueUsername(string $email): string
+    {
+        $base = preg_replace('/[^a-zA-Z0-9_]/', '', explode('@', $email)[0] ?? '');
+        if ($base === '') {
+            $base = 'user';
+        }
+        $base = substr($base, 0, 35);
+        $candidate = $base;
+        $suffix = 1;
+
+        $stmt = $this->db->prepare("SELECT userId FROM User WHERE username = ?");
+        while (true) {
+            $stmt->execute([$candidate]);
+            if (!$stmt->fetch()) {
+                return $candidate;
+            }
+            $candidate = $base . '_' . $suffix;
+            $suffix++;
+        }
     }
 
     public function findById(int $userId): ?array

@@ -12,7 +12,8 @@ USE petshop_db;
 CREATE TABLE IF NOT EXISTS User (
     userId INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
-    passwordHash VARCHAR(255) NOT NULL,
+    passwordHash VARCHAR(255) NULL,
+    googleId VARCHAR(100) NULL UNIQUE,
     email VARCHAR(100) NOT NULL UNIQUE,
     fullName VARCHAR(100) NOT NULL,
     role ENUM('admin', 'user') NOT NULL DEFAULT 'user',

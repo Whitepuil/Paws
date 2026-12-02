@@ -40,6 +40,11 @@ try {
         require __DIR__ . '/auth/login.php';
         exit;
     }
+    // POST /api/auth/google
+    if ($resource === 'auth' && ($segments[1] ?? '') === 'google' && $method === 'POST') {
+        require __DIR__ . '/auth/google.php';
+        exit;
+    }
 
     // ===================== PRODUCTS =====================
     // GET /api/products | GET /api/products/:id

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/config/config.php';
 // Nếu đã đăng nhập thì chuyển về trang chủ
 ?>
 <!DOCTYPE html>
@@ -9,6 +10,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Paws &amp; Parlor - Đăng nhập / Đăng ký</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
@@ -151,6 +153,34 @@
 Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:underline transition-colors" href="#">Điều khoản dịch vụ</a> và <a class="text-primary hover:underline transition-colors" href="#">Chính sách bảo mật</a> của chúng tôi.
 </p>
 </form>
+
+<!-- Google Sign-In -->
+<div class="mt-6">
+<div class="relative flex items-center justify-center my-5">
+<div class="border-t border-outline-variant/50 w-full"></div>
+<span class="bg-surface-container-lowest px-3 text-xs uppercase tracking-wider text-secondary whitespace-nowrap">Hoặc</span>
+<div class="border-t border-outline-variant/50 w-full"></div>
+</div>
+<div id="g_id_onload"
+     data-client_id="<?= htmlspecialchars(GOOGLE_CLIENT_ID) ?>"
+     data-context="signin"
+     data-ux_mode="popup"
+     data-callback="handleGoogleCredential"
+     data-auto_prompt="false">
+</div>
+<div class="flex justify-center">
+<div class="g_id_signin"
+     data-type="standard"
+     data-shape="rectangular"
+     data-theme="outline"
+     data-text="continue_with"
+     data-size="large"
+     data-logo_alignment="left"
+     data-width="360">
+</div>
+</div>
+<p class="error-text text-center mt-2" id="google-error"></p>
+</div>
 </main>
 </div>
 <footer class="w-full mt-8 pt-6 border-t border-outline-variant/30 flex flex-col items-center gap-2">
@@ -265,6 +295,36 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
         switchTab('login');
         document.getElementById('login-username').value = username;
     });
+
+    async function handleGoogleCredential(response) {
+        const errorEl = document.getElementById('google-error');
+        errorEl.style.display = 'none';
+
+        if (!response || !response.credential) {
+            errorEl.textContent = 'Không nhận được thông tin xác thực từ Google.';
+            errorEl.style.display = 'block';
+            return;
+        }
+
+        const res = await apiRequest('/auth/google', {
+            method: 'POST',
+            body: JSON.stringify({ credential: response.credential }),
+        });
+
+        if (!res.success) {
+            errorEl.textContent = res.message || 'Đăng nhập Google thất bại.';
+            errorEl.style.display = 'block';
+            return;
+        }
+
+        Auth.setToken(res.data.token);
+        Auth.setUser(res.data.user);
+        showToast('Đăng nhập Google thành công!');
+
+        setTimeout(() => {
+            window.location.href = res.data.user.role === 'admin' ? '/admin/dashboard.php' : '/products.php';
+        }, 600);
+    }
 </script>
 </body>
 </html>
