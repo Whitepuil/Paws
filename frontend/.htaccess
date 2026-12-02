@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# Chặn truy cập trực tiếp các thư mục nhạy cảm
+RewriteRule ^(config|includes|database)/ - [F,L]
+
+# Không áp dụng rewrite cho /api (đã có .htaccess riêng) và file/thư mục có thật
+RewriteCond %{REQUEST_URI} !^/api/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]
+
+# Bảo mật cơ bản
+Options -Indexes

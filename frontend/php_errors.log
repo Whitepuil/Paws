@@ -1,0 +1,5 @@
+[02-Dec-2026 22:00:58 Asia/Ho_Chi_Minh] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'petshop_db.CancelRequest' doesn't exist in /var/www/html/admin/dashboard.php:217
+Stack trace:
+#0 /var/www/html/admin/dashboard.php(217): PDO->query('SELECT COUNT(*)...')
+#1 {main}
+  thrown in /var/www/html/admin/dashboard.php on line 217

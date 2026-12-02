@@ -1,0 +1,13 @@
+Options -Indexes
+DirectorySlash Off
+
+RewriteEngine On
+
+# Đảm bảo Authorization header được forward tới PHP (cần cho Bearer Token)
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%1]
+
+# Mọi request vào /api/* đều rewrite về index.php, kể cả khi trùng tên thư mục
+# con thật (ví dụ /api/cart/, /api/orders/) - vì router xử lý toàn bộ logic.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]
