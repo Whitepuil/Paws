@@ -1,0 +1,8 @@
+.git
+.github
+.vscode
+docker-compose.yml
+Dockerfile
+ai_studio_prompt.md
+frontend/backup-2026-07-02.tar.gz
+frontend/php_errors.log
