@@ -108,14 +108,19 @@ require_once __DIR__ . '/config/config.php';
 </div>
 
 <!-- Login Form -->
-<form class="space-y-6 animate-fade-in-up-delay-2" id="form-login">
+<form class="space-y-5 animate-fade-in-up-delay-2" id="form-login" novalidate>
 <div>
 <label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="login-username">Tên người dùng</label>
-<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="login-username" placeholder="Nhập tên đăng nhập" type="text" required/>
+<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="login-username" placeholder="Nhập tên đăng nhập" type="text"/>
+<p class="text-xs text-red-600 mt-1.5 hidden" id="err-login-username"></p>
 </div>
 <div>
-<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="login-password">Mật khẩu</label>
-<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="login-password" placeholder="Nhập mật khẩu" type="password" required/>
+<div class="flex items-center justify-between mb-2">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="login-password">Mật khẩu</label>
+<button type="button" onclick="openForgotModal()" class="text-xs font-medium text-primary hover:underline">Quên mật khẩu?</button>
+</div>
+<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="login-password" placeholder="Nhập mật khẩu" type="password"/>
+<p class="text-xs text-red-600 mt-1.5 hidden" id="err-login-password"></p>
 </div>
 <p class="error-text" id="login-error"></p>
 <div class="pt-2">
@@ -124,26 +129,31 @@ require_once __DIR__ . '/config/config.php';
 </form>
 
 <!-- Register Form -->
-<form class="space-y-6 hidden animate-fade-in-up-delay-2" id="form-register">
+<form class="space-y-5 hidden animate-fade-in-up-delay-2" id="form-register" novalidate>
 <div>
 <label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="reg-name">Họ và tên</label>
-<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="reg-name" placeholder="Nhập họ và tên" type="text" required/>
+<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="reg-name" placeholder="Nhập họ và tên" type="text"/>
+<p class="text-xs text-red-600 mt-1.5 hidden" id="err-reg-name"></p>
 </div>
 <div>
 <label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="reg-username">Tên người dùng</label>
-<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="reg-username" placeholder="Đặt tên đăng nhập" type="text" required/>
+<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="reg-username" placeholder="Đặt tên đăng nhập" type="text"/>
+<p class="text-xs text-red-600 mt-1.5 hidden" id="err-reg-username"></p>
 </div>
 <div>
 <label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="reg-email">Email</label>
-<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="reg-email" placeholder="Nhập email của bạn" type="email" required/>
+<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="reg-email" placeholder="Nhập email của bạn" type="email"/>
+<p class="text-xs text-red-600 mt-1.5 hidden" id="err-reg-email"></p>
 </div>
 <div>
 <label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="reg-password">Mật khẩu</label>
-<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="reg-password" placeholder="Tạo mật khẩu (ít nhất 6 ký tự)" type="password" required/>
+<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="reg-password" placeholder="Tạo mật khẩu (ít nhất 6 ký tự)" type="password"/>
+<p class="text-xs text-red-600 mt-1.5 hidden" id="err-reg-password"></p>
 </div>
 <div>
 <label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="reg-password-confirm">Xác nhận mật khẩu</label>
-<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="reg-password-confirm" placeholder="Nhập lại mật khẩu" type="password" required/>
+<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="reg-password-confirm" placeholder="Nhập lại mật khẩu" type="password"/>
+<p class="text-xs text-red-600 mt-1.5 hidden" id="err-reg-password-confirm"></p>
 </div>
 <p class="error-text" id="register-error"></p>
 <div class="pt-2">
@@ -192,6 +202,53 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
 </footer>
 </div>
 </div>
+<!-- Modal Quên mật khẩu (OTP 6 số) -->
+<div id="forgot-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-7 relative border border-outline-variant/40">
+    <button type="button" onclick="closeForgotModal()" class="absolute top-4 right-4 text-secondary hover:text-on-surface">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+    <h3 class="text-xl font-bold text-on-background mb-1">Quên mật khẩu</h3>
+    <p class="text-sm text-secondary mb-5" id="forgot-subtitle">Nhập email đã đăng ký để nhận mã OTP 6 số.</p>
+
+    <!-- Bước 1: Nhập Email -->
+    <form id="form-forgot-step1" class="space-y-4" novalidate>
+      <div>
+        <label class="block text-sm font-semibold text-on-surface-variant mb-1.5" for="forgot-email">Email</label>
+        <input id="forgot-email" type="email" placeholder="Nhập email tài khoản của bạn" class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring text-sm text-on-surface"/>
+        <p class="text-xs text-red-600 mt-1.5 hidden" id="err-forgot-email"></p>
+      </div>
+      <p class="text-xs text-red-600 hidden" id="forgot-step1-error"></p>
+      <button id="forgot-send-btn" type="submit" class="w-full h-12 bg-primary text-on-primary rounded-xl font-semibold text-sm hover:opacity-90 transition-all">Gửi mã OTP</button>
+    </form>
+
+    <!-- Bước 2: Nhập OTP 6 số + Mật khẩu mới -->
+    <form id="form-forgot-step2" class="space-y-4 hidden" novalidate>
+      <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900" id="forgot-otp-info"></div>
+      <div>
+        <label class="block text-sm font-semibold text-on-surface-variant mb-1.5" for="forgot-otp">Mã OTP (6 chữ số)</label>
+        <input id="forgot-otp" type="text" maxlength="6" inputmode="numeric" placeholder="Nhập 6 số từ email" class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring text-center tracking-[0.4em] font-bold text-base text-on-surface"/>
+        <p class="text-xs text-red-600 mt-1.5 hidden" id="err-forgot-otp"></p>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-on-surface-variant mb-1.5" for="forgot-new-password">Mật khẩu mới</label>
+        <input id="forgot-new-password" type="password" placeholder="Ít nhất 6 ký tự" class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring text-sm text-on-surface"/>
+        <p class="text-xs text-red-600 mt-1.5 hidden" id="err-forgot-new-password"></p>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-on-surface-variant mb-1.5" for="forgot-confirm-password">Xác nhận mật khẩu mới</label>
+        <input id="forgot-confirm-password" type="password" placeholder="Nhập lại mật khẩu mới" class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring text-sm text-on-surface"/>
+        <p class="text-xs text-red-600 mt-1.5 hidden" id="err-forgot-confirm-password"></p>
+      </div>
+      <p class="text-xs text-red-600 hidden" id="forgot-step2-error"></p>
+      <div class="flex gap-3 pt-1">
+        <button type="button" onclick="backToForgotStep1()" class="px-4 h-12 rounded-xl border border-outline-variant text-sm font-medium text-secondary hover:bg-surface-container">Gửi lại</button>
+        <button id="forgot-reset-btn" type="submit" class="flex-1 h-12 bg-primary text-on-primary rounded-xl font-semibold text-sm hover:opacity-90 transition-all">Đặt lại mật khẩu</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script src="/assets/js/app.js"></script>
 <script>
     function switchTab(tab) {
@@ -221,11 +278,117 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
         window.location.href = Auth.isAdmin() ? '/admin/dashboard.php' : '/products.php';
     }
 
+    // ===================== VALIDATION TỪNG Ô (BLUR + INPUT + SUBMIT) =====================
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function setFieldError(inputId, message) {
+        const input = document.getElementById(inputId);
+        const err = document.getElementById('err-' + inputId);
+        if (!input || !err) return;
+        if (message) {
+            input.classList.add('border-red-500', 'ring-1', 'ring-red-400');
+            input.classList.remove('border-outline-variant');
+            err.textContent = message;
+            err.classList.remove('hidden');
+        } else {
+            input.classList.remove('border-red-500', 'ring-1', 'ring-red-400');
+            input.classList.add('border-outline-variant');
+            err.textContent = '';
+            err.classList.add('hidden');
+        }
+    }
+
+    const fieldValidators = {
+        'login-username': (v) => v.trim() === '' ? 'Vui lòng nhập tên người dùng.' : '',
+        'login-password': (v) => v === '' ? 'Vui lòng nhập mật khẩu.' : '',
+        'reg-name': (v) => v.trim() === '' ? 'Vui lòng nhập họ và tên.' : '',
+        'reg-username': (v) => {
+            const t = v.trim();
+            if (t === '') return 'Vui lòng nhập tên người dùng.';
+            if (t.length < 3) return 'Tên người dùng phải có ít nhất 3 ký tự.';
+            return '';
+        },
+        'reg-email': (v) => {
+            const t = v.trim();
+            if (t === '') return 'Vui lòng nhập địa chỉ email.';
+            if (!emailRegex.test(t)) return 'Địa chỉ email không đúng định dạng.';
+            return '';
+        },
+        'reg-password': (v) => {
+            if (v === '') return 'Vui lòng nhập mật khẩu.';
+            if (v.length < 6) return 'Mật khẩu phải có ít nhất 6 ký tự.';
+            return '';
+        },
+        'reg-password-confirm': (v) => {
+            if (v === '') return 'Vui lòng xác nhận lại mật khẩu.';
+            if (v !== document.getElementById('reg-password').value) return 'Mật khẩu xác nhận không khớp.';
+            return '';
+        },
+        'forgot-email': (v) => {
+            const t = v.trim();
+            if (t === '') return 'Vui lòng nhập email đã đăng ký.';
+            if (!emailRegex.test(t)) return 'Địa chỉ email không đúng định dạng.';
+            return '';
+        },
+        'forgot-otp': (v) => {
+            const t = v.trim();
+            if (t === '') return 'Vui lòng nhập mã OTP 6 chữ số.';
+            if (!/^\d{6}$/.test(t)) return 'Mã OTP phải gồm đúng 6 chữ số.';
+            return '';
+        },
+        'forgot-new-password': (v) => {
+            if (v === '') return 'Vui lòng nhập mật khẩu mới.';
+            if (v.length < 6) return 'Mật khẩu mới phải có ít nhất 6 ký tự.';
+            return '';
+        },
+        'forgot-confirm-password': (v) => {
+            if (v === '') return 'Vui lòng xác nhận mật khẩu mới.';
+            if (v !== document.getElementById('forgot-new-password').value) return 'Mật khẩu xác nhận không khớp.';
+            return '';
+        },
+    };
+
+    function validateField(inputId) {
+        const input = document.getElementById(inputId);
+        if (!input || !fieldValidators[inputId]) return true;
+        const msg = fieldValidators[inputId](input.value);
+        setFieldError(inputId, msg);
+        return msg === '';
+    }
+
+    function validateFields(ids) {
+        let firstInvalid = null;
+        let allValid = true;
+        for (const id of ids) {
+            if (!validateField(id)) {
+                allValid = false;
+                if (!firstInvalid) firstInvalid = document.getElementById(id);
+            }
+        }
+        if (firstInvalid) firstInvalid.focus();
+        return allValid;
+    }
+
+    Object.keys(fieldValidators).forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('blur', () => validateField(id));
+        el.addEventListener('input', () => {
+            if (!document.getElementById('err-' + id).classList.contains('hidden')) {
+                validateField(id);
+            }
+        });
+    });
+
     document.getElementById('form-login').addEventListener('submit', async (e) => {
         e.preventDefault();
         const btn = document.getElementById('login-submit-btn');
         const errorEl = document.getElementById('login-error');
         errorEl.style.display = 'none';
+
+        if (!validateFields(['login-username', 'login-password'])) {
+            return;
+        }
 
         const username = document.getElementById('login-username').value.trim();
         const password = document.getElementById('login-password').value;
@@ -263,17 +426,14 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
         const errorEl = document.getElementById('register-error');
         errorEl.style.display = 'none';
 
+        if (!validateFields(['reg-name', 'reg-username', 'reg-email', 'reg-password', 'reg-password-confirm'])) {
+            return;
+        }
+
         const fullName = document.getElementById('reg-name').value.trim();
         const username = document.getElementById('reg-username').value.trim();
         const email = document.getElementById('reg-email').value.trim();
         const password = document.getElementById('reg-password').value;
-        const passwordConfirm = document.getElementById('reg-password-confirm').value;
-
-        if (password !== passwordConfirm) {
-            errorEl.textContent = 'Mật khẩu xác nhận không khớp.';
-            errorEl.style.display = 'block';
-            return;
-        }
 
         btn.disabled = true;
         btn.textContent = 'Đang tạo tài khoản...';
@@ -295,6 +455,97 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
         showToast('Đăng ký thành công! Vui lòng đăng nhập.');
         switchTab('login');
         document.getElementById('login-username').value = username;
+    });
+
+    // ===================== QUÊN MẬT KHẨU (OTP 6 SỐ) =====================
+    let forgotEmailValue = '';
+
+    function openForgotModal() {
+        document.getElementById('forgot-modal').classList.remove('hidden');
+        backToForgotStep1();
+        document.getElementById('forgot-email').focus();
+    }
+
+    function closeForgotModal() {
+        document.getElementById('forgot-modal').classList.add('hidden');
+    }
+
+    function backToForgotStep1() {
+        document.getElementById('form-forgot-step1').classList.remove('hidden');
+        document.getElementById('form-forgot-step2').classList.add('hidden');
+        document.getElementById('forgot-subtitle').textContent = 'Nhập email đã đăng ký để nhận mã OTP 6 số.';
+        document.getElementById('forgot-step1-error').classList.add('hidden');
+        document.getElementById('forgot-step2-error').classList.add('hidden');
+        ['forgot-email', 'forgot-otp', 'forgot-new-password', 'forgot-confirm-password'].forEach((id) => setFieldError(id, ''));
+    }
+
+    document.getElementById('form-forgot-step1').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById('forgot-step1-error');
+        errBox.classList.add('hidden');
+
+        if (!validateFields(['forgot-email'])) return;
+
+        const email = document.getElementById('forgot-email').value.trim();
+        const btn = document.getElementById('forgot-send-btn');
+        btn.disabled = true;
+        btn.textContent = 'Đang gửi mã OTP...';
+
+        const res = await apiRequest('/auth/forgot-password', {
+            method: 'POST',
+            body: JSON.stringify({ email }),
+        });
+
+        btn.disabled = false;
+        btn.textContent = 'Gửi mã OTP';
+
+        if (!res.success) {
+            errBox.textContent = res.message || 'Không thể gửi mã OTP.';
+            errBox.classList.remove('hidden');
+            return;
+        }
+
+        forgotEmailValue = email;
+        document.getElementById('forgot-otp-info').innerHTML = `Đã gửi mã OTP 6 số tới <strong>${email}</strong> (hiệu lực 10 phút, tối đa 5 lần nhập sai).`;
+        document.getElementById('forgot-subtitle').textContent = 'Nhập mã OTP và mật khẩu mới cho tài khoản của bạn.';
+        document.getElementById('form-forgot-step1').classList.add('hidden');
+        document.getElementById('form-forgot-step2').classList.remove('hidden');
+        document.getElementById('forgot-otp').value = '';
+        document.getElementById('forgot-new-password').value = '';
+        document.getElementById('forgot-confirm-password').value = '';
+        document.getElementById('forgot-otp').focus();
+        showToast('Đã gửi mã OTP về email!');
+    });
+
+    document.getElementById('form-forgot-step2').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById('forgot-step2-error');
+        errBox.classList.add('hidden');
+
+        if (!validateFields(['forgot-otp', 'forgot-new-password', 'forgot-confirm-password'])) return;
+
+        const otp = document.getElementById('forgot-otp').value.trim();
+        const newPassword = document.getElementById('forgot-new-password').value;
+        const btn = document.getElementById('forgot-reset-btn');
+        btn.disabled = true;
+        btn.textContent = 'Đang xử lý...';
+
+        const res = await apiRequest('/auth/reset-password', {
+            method: 'POST',
+            body: JSON.stringify({ email: forgotEmailValue, otp, newPassword }),
+        });
+
+        btn.disabled = false;
+        btn.textContent = 'Đặt lại mật khẩu';
+
+        if (!res.success) {
+            errBox.textContent = res.message || 'Đặt lại mật khẩu thất bại.';
+            errBox.classList.remove('hidden');
+            return;
+        }
+
+        closeForgotModal();
+        showToast('Đặt lại mật khẩu thành công! Hãy đăng nhập lại.');
     });
 
     async function handleGoogleCredential(response) {

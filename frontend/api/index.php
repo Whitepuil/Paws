@@ -45,6 +45,16 @@ try {
         require __DIR__ . '/auth/google.php';
         exit;
     }
+    // POST /api/auth/forgot-password
+    if ($resource === 'auth' && ($segments[1] ?? '') === 'forgot-password' && $method === 'POST') {
+        require __DIR__ . '/auth/forgot_password.php';
+        exit;
+    }
+    // POST /api/auth/reset-password
+    if ($resource === 'auth' && ($segments[1] ?? '') === 'reset-password' && $method === 'POST') {
+        require __DIR__ . '/auth/reset_password.php';
+        exit;
+    }
 
     // ===================== PRODUCTS =====================
     // GET /api/products | GET /api/products/:id

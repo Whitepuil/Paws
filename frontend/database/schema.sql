@@ -20,6 +20,9 @@ CREATE TABLE IF NOT EXISTS User (
     isVerified TINYINT(1) NOT NULL DEFAULT 1,
     verifyToken VARCHAR(64) NULL,
     verifyExpiresAt DATETIME NULL,
+    resetOtpHash VARCHAR(255) NULL,
+    resetOtpExpiresAt DATETIME NULL,
+    resetOtpAttempts INT NOT NULL DEFAULT 0,
     createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
