@@ -1,2 +1,4 @@
 *.pem
 .env
+client_secret_*.json
+frontend/php_errors.log

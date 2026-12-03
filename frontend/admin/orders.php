@@ -119,7 +119,7 @@ tailwind.config = { darkMode:"class", theme:{ extend:{
 </div>
 
 <script src="/assets/js/app.js"></script>
-<script src="/assets/js/admin.js"></script>
+<script src="/assets/js/admin.js?v=20261203"></script>
 <script>
 let allOrders = [];
 let currentStatus = '';

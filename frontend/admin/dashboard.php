@@ -261,7 +261,7 @@ tailwind.config = { darkMode:"class", theme:{ extend:{
 </div>
 
 <script src="/assets/js/app.js"></script>
-<script src="/assets/js/admin.js"></script>
+<script src="/assets/js/admin.js?v=20261203"></script>
 <script>
 let modalAllOrders = [];
 let modalCurrentStatus = '';
@@ -368,24 +368,32 @@ async function openOrdersModal(status) {
     modalFilterStatus(status); // Áp dụng tab được click
 }
 
+let modalOrdersChanged = false;
+
 function closeOrdersModal() {
     document.getElementById('orders-modal').classList.add('hidden');
     document.body.style.overflow = '';
+    if (modalOrdersChanged) {
+        modalOrdersChanged = false;
+        window.location.reload();
+    }
 }
 
 // ── Duyệt đơn hàng ngay trong modal ──────────────────────
 async function quickUpdateStatus(orderId, newStatus) {
     const code = `#PET-${String(orderId).padStart(6,'0')}`;
     const isCancel = newStatus === 'Cancelled';
-    const ok = await showAdminConfirm({
-        title: isCancel ? `Huỷ đơn hàng ${code}` : `Duyệt đơn hàng ${code}`,
-        message: isCancel
-            ? `Bạn có chắc muốn huỷ đơn hàng <strong>${code}</strong>? Số lượng tồn kho sẽ được hoàn lại.`
-            : `Xác nhận chuyển đơn hàng <strong>${code}</strong> sang trạng thái <strong>Hoàn thành</strong>?`,
-        confirmText: isCancel ? 'Xác nhận huỷ' : 'Duyệt hoàn thành',
-        cancelText: 'Đóng',
-        variant: isCancel ? 'danger' : 'primary',
-    });
+    const ok = typeof showAdminConfirm === 'function'
+        ? await showAdminConfirm({
+            title: isCancel ? `Huỷ đơn hàng ${code}` : `Duyệt đơn hàng ${code}`,
+            message: isCancel
+                ? `Bạn có chắc muốn huỷ đơn hàng <strong>${code}</strong>? Số lượng tồn kho của các sản phẩm sẽ được hoàn lại.`
+                : `Xác nhận chuyển đơn hàng <strong>${code}</strong> sang trạng thái <strong>Hoàn thành</strong>?`,
+            confirmText: isCancel ? 'Xác nhận huỷ' : 'Duyệt hoàn thành',
+            cancelText: 'Đóng',
+            variant: isCancel ? 'danger' : 'primary',
+        })
+        : confirm(`Xác nhận ${isCancel ? 'huỷ' : 'hoàn thành'} đơn hàng ${code}?`);
     if (!ok) return;
 
     const res = await apiRequest(`/admin/orders/${orderId}/status`, {
@@ -398,6 +406,7 @@ async function quickUpdateStatus(orderId, newStatus) {
         return;
     }
 
+    modalOrdersChanged = true;
     showToast(res.message, 'success');
 
     // Reload lại danh sách trong modal
