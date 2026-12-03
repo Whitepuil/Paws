@@ -375,8 +375,18 @@ function closeOrdersModal() {
 
 // ── Duyệt đơn hàng ngay trong modal ──────────────────────
 async function quickUpdateStatus(orderId, newStatus) {
-    const labels = { Completed: 'hoàn thành', Cancelled: 'huỷ' };
-    if (!confirm(`Xác nhận ${labels[newStatus]} đơn hàng #PET-${String(orderId).padStart(6,'0')}?`)) return;
+    const code = `#PET-${String(orderId).padStart(6,'0')}`;
+    const isCancel = newStatus === 'Cancelled';
+    const ok = await showAdminConfirm({
+        title: isCancel ? `Huỷ đơn hàng ${code}` : `Duyệt đơn hàng ${code}`,
+        message: isCancel
+            ? `Bạn có chắc muốn huỷ đơn hàng <strong>${code}</strong>? Số lượng tồn kho sẽ được hoàn lại.`
+            : `Xác nhận chuyển đơn hàng <strong>${code}</strong> sang trạng thái <strong>Hoàn thành</strong>?`,
+        confirmText: isCancel ? 'Xác nhận huỷ' : 'Duyệt hoàn thành',
+        cancelText: 'Đóng',
+        variant: isCancel ? 'danger' : 'primary',
+    });
+    if (!ok) return;
 
     const res = await apiRequest(`/admin/orders/${orderId}/status`, {
         method: 'POST',

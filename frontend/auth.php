@@ -69,7 +69,8 @@ require_once __DIR__ . '/config/config.php';
         body { font-family: 'Inter', sans-serif; background-color: #ffffff; }
         .soft-shadow { box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.05); }
         .premium-shadow { box-shadow: 0 10px 25px -5px rgba(144, 69, 33, 0.2), 0 8px 10px -6px rgba(144, 69, 33, 0.1); }
-        .input-focus-ring:focus { outline: none; border-color: #904521; box-shadow: 0 0 0 3px rgba(144, 69, 33, 0.1); }
+        .input-focus-ring:focus { outline: none !important; border-color: #904521 !important; box-shadow: 0 0 0 3px rgba(144, 69, 33, 0.12) !important; --tw-ring-color: transparent !important; }
+        .input-error-ring, .input-error-ring:focus { outline: none !important; border-color: #dc2626 !important; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important; --tw-ring-color: transparent !important; }
         .tab-active { background-color: #ffffff; color: #1e1b18; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
         .tab-inactive { color: #87736b; background-color: transparent; }
         .glass-panel { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.2); }
@@ -108,7 +109,7 @@ require_once __DIR__ . '/config/config.php';
 </div>
 
 <!-- Login Form -->
-<form class="space-y-5 animate-fade-in-up-delay-2" id="form-login" novalidate>
+<form class="space-y-5 animate-fade-in-up-delay-2" id="form-login" autocomplete="off" novalidate>
 <div>
 <label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="login-username">Tên người dùng</label>
 <input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="login-username" placeholder="Nhập tên đăng nhập" type="text"/>
@@ -129,7 +130,7 @@ require_once __DIR__ . '/config/config.php';
 </form>
 
 <!-- Register Form -->
-<form class="space-y-5 hidden animate-fade-in-up-delay-2" id="form-register" novalidate>
+<form class="space-y-5 hidden animate-fade-in-up-delay-2" id="form-register" autocomplete="off" novalidate>
 <div>
 <label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="reg-name">Họ và tên</label>
 <input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="reg-name" placeholder="Nhập họ và tên" type="text"/>
@@ -286,17 +287,32 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
         const err = document.getElementById('err-' + inputId);
         if (!input || !err) return;
         if (message) {
-            input.classList.add('border-red-500', 'ring-1', 'ring-red-400');
+            input.classList.add('input-error-ring');
             input.classList.remove('border-outline-variant');
             err.textContent = message;
             err.classList.remove('hidden');
         } else {
-            input.classList.remove('border-red-500', 'ring-1', 'ring-red-400');
+            input.classList.remove('input-error-ring');
             input.classList.add('border-outline-variant');
             err.textContent = '';
             err.classList.add('hidden');
         }
     }
+
+    // Xoá sạch dữ liệu cũ trên form mỗi khi tải lại trang (F5 / back-forward cache)
+    function clearAuthForms() {
+        const fLogin = document.getElementById('form-login');
+        const fReg = document.getElementById('form-register');
+        if (fLogin) fLogin.reset();
+        if (fReg) fReg.reset();
+        ['login-username', 'login-password', 'reg-name', 'reg-username', 'reg-email', 'reg-password', 'reg-password-confirm'].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.value = '';
+            setFieldError(id, '');
+        });
+    }
+    window.addEventListener('pageshow', clearAuthForms);
+    document.addEventListener('DOMContentLoaded', clearAuthForms);
 
     const fieldValidators = {
         'login-username': (v) => v.trim() === '' ? 'Vui lòng nhập tên người dùng.' : '',

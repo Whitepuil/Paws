@@ -245,12 +245,19 @@ async function loadOrders() {
 
 // ── Cập nhật trạng thái đơn hàng ──────────────────────────
 async function updateStatus(orderId, newStatus) {
-    const labels = { Completed: 'Hoàn thành', Cancelled: 'Huỷ' };
-    const confirmMsg = newStatus === 'Cancelled'
-        ? `Bạn có chắc muốn HUỶ đơn hàng #PET-${String(orderId).padStart(6,'0')}? Tồn kho sẽ được hoàn lại.`
-        : `Xác nhận DUYỆT (Hoàn thành) đơn hàng #PET-${String(orderId).padStart(6,'0')}?`;
+    const code = `#PET-${String(orderId).padStart(6,'0')}`;
+    const isCancel = newStatus === 'Cancelled';
+    const ok = await showAdminConfirm({
+        title: isCancel ? `Huỷ đơn hàng ${code}` : `Duyệt đơn hàng ${code}`,
+        message: isCancel
+            ? `Bạn có chắc muốn huỷ đơn hàng <strong>${code}</strong>? Số lượng tồn kho của các sản phẩm sẽ được hoàn lại.`
+            : `Xác nhận chuyển đơn hàng <strong>${code}</strong> sang trạng thái <strong>Hoàn thành</strong>?`,
+        confirmText: isCancel ? 'Xác nhận huỷ' : 'Duyệt hoàn thành',
+        cancelText: 'Đóng',
+        variant: isCancel ? 'danger' : 'primary',
+    });
 
-    if (!confirm(confirmMsg)) return;
+    if (!ok) return;
 
     const res = await apiRequest(`/admin/orders/${orderId}/status`, {
         method: 'POST',
