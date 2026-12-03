@@ -106,6 +106,9 @@
     }
 
     function renderCartItem(item) {
+        const stock = Number(item.stockQuantity ?? 0);
+        const overStock = item.quantity > stock;
+        const atMax = item.quantity >= stock;
         return `
         <div class="cart-item flex flex-col sm:flex-row items-center gap-6 py-6 border-b border-gray-100" data-cart-item-id="${item.cartItemId}">
             <img alt="${item.name}" class="w-32 h-32 object-cover rounded-xl shrink-0 bg-gray-50" src="${item.imageUrl || 'https://placehold.co/200x200?text=No+Image'}">
@@ -116,12 +119,15 @@
                         <span class="material-symbols-outlined text-xl">delete</span>
                     </button>
                 </div>
-                <p class="text-gray-500 text-sm mb-4">${formatCurrency(item.price)} / sản phẩm</p>
+                <p class="text-gray-500 text-sm mb-1">${formatCurrency(item.price)} / sản phẩm</p>
+                <p class="text-xs mb-3 ${overStock ? 'text-red-600 font-semibold' : 'text-gray-400'}">
+                    ${overStock ? `Vượt quá tồn kho! Kho chỉ còn ${stock} sản phẩm — vui lòng giảm số lượng.` : `Còn ${stock} sản phẩm trong kho`}
+                </p>
                 <div class="flex justify-between items-center">
                     <div class="flex items-center bg-gray-50 rounded-full px-2 py-1">
-                        <button onclick="changeQuantity(${item.cartItemId}, ${item.quantity - 1})" class="w-8 h-8 flex items-center justify-center hover:bg-gray-200 rounded-full transition-colors">-</button>
-                        <span class="w-8 text-center font-semibold">${item.quantity}</span>
-                        <button onclick="changeQuantity(${item.cartItemId}, ${item.quantity + 1})" class="w-8 h-8 flex items-center justify-center hover:bg-gray-200 rounded-full transition-colors">+</button>
+                        <button onclick="changeQuantity(${item.cartItemId}, ${item.quantity - 1}, ${stock})" class="w-8 h-8 flex items-center justify-center hover:bg-gray-200 rounded-full transition-colors">-</button>
+                        <span class="w-8 text-center font-semibold ${overStock ? 'text-red-600' : ''}">${item.quantity}</span>
+                        <button onclick="changeQuantity(${item.cartItemId}, ${item.quantity + 1}, ${stock})" ${atMax ? 'disabled' : ''} class="w-8 h-8 flex items-center justify-center hover:bg-gray-200 rounded-full transition-colors disabled:opacity-35 disabled:cursor-not-allowed">+</button>
                     </div>
                     <span class="text-blue-600 font-bold text-xl">${formatCurrency(item.subTotal)}</span>
                 </div>
@@ -153,11 +159,25 @@
         document.getElementById('cart-items-container').innerHTML = cart.items.map(renderCartItem).join('');
         document.getElementById('cart-subtotal').textContent = formatCurrency(cart.totalPrice);
         document.getElementById('cart-total').textContent = formatCurrency(cart.totalPrice);
+
+        const hasOverStock = cart.items.some(i => i.quantity > Number(i.stockQuantity ?? 0));
+        const checkoutLink = document.querySelector('a[href="/checkout.php"]');
+        if (checkoutLink) {
+            if (hasOverStock) {
+                checkoutLink.classList.add('opacity-50', 'pointer-events-none');
+            } else {
+                checkoutLink.classList.remove('opacity-50', 'pointer-events-none');
+            }
+        }
     }
 
-    async function changeQuantity(cartItemId, newQty) {
+    async function changeQuantity(cartItemId, newQty, maxStock) {
         if (newQty < 1) {
             return removeItem(cartItemId);
+        }
+        if (typeof maxStock === 'number' && newQty > maxStock) {
+            showToast(`Chỉ còn tối đa ${maxStock} sản phẩm trong kho.`, 'error');
+            return;
         }
         const res = await apiRequest(`/cart/items/${cartItemId}`, {
             method: 'PUT',

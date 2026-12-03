@@ -103,7 +103,7 @@ function priceVnd($value) {
 <div class="flex items-center justify-between bg-surface-container-high rounded-full px-2 py-1 sm:w-32 h-14 border border-outline-variant">
 <button onclick="changeQty(-1)" class="w-10 h-10 flex items-center justify-center text-on-surface hover:text-primary transition-colors rounded-full hover:bg-surface-container-highest"><span class="material-symbols-outlined">remove</span></button>
 <span id="qty-display" class="font-label-md text-label-md text-on-surface w-8 text-center">1</span>
-<button onclick="changeQty(1)" class="w-10 h-10 flex items-center justify-center text-on-surface hover:text-primary transition-colors rounded-full hover:bg-surface-container-highest"><span class="material-symbols-outlined">add</span></button>
+<button id="qty-plus-btn" onclick="changeQty(1)" class="w-10 h-10 flex items-center justify-center text-on-surface hover:text-primary transition-colors rounded-full hover:bg-surface-container-highest disabled:opacity-40 disabled:cursor-not-allowed"><span class="material-symbols-outlined">add</span></button>
 </div>
 <button onclick="addToCartDetail(<?= (int)$product['productId'] ?>)" <?= $product['stockQuantity'] <= 0 ? 'disabled' : '' ?> class="flex-1 h-14 bg-primary text-white rounded-full font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-primary-container transition-all shadow-[0_4px_12px_rgba(144,69,33,0.2)] hover:shadow-[0_6px_16px_rgba(144,69,33,0.3)] hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed">
 <span class="material-symbols-outlined">shopping_cart</span> Thêm vào giỏ hàng
@@ -133,10 +133,24 @@ function priceVnd($value) {
 <script src="/assets/js/app.js"></script>
 <script>
     let qty = 1;
-    function changeQty(delta) {
-        qty = Math.max(1, qty + delta);
-        document.getElementById('qty-display').textContent = qty;
+    const maxStock = <?= (int)$product['stockQuantity'] ?>;
+    function updateQtyButtons() {
+        const plusBtn = document.getElementById('qty-plus-btn');
+        if (plusBtn) plusBtn.disabled = (maxStock <= 0 || qty >= maxStock);
     }
+    function changeQty(delta) {
+        if (maxStock <= 0) return;
+        const next = qty + delta;
+        if (next > maxStock) {
+            qty = maxStock;
+            showToast(`Chỉ còn tối đa ${maxStock} sản phẩm trong kho.`, 'error');
+        } else {
+            qty = Math.max(1, next);
+        }
+        document.getElementById('qty-display').textContent = qty;
+        updateQtyButtons();
+    }
+    updateQtyButtons();
 
     async function addToCartDetail(productId) {
         if (!Auth.isLoggedIn()) {

@@ -48,6 +48,11 @@ class Cart
             return ['success' => false, 'message' => 'Sản phẩm không tồn tại.'];
         }
 
+        $stock = (int)$product['stockQuantity'];
+        if ($stock <= 0) {
+            return ['success' => false, 'message' => 'Sản phẩm này hiện đã hết hàng.'];
+        }
+
         $cart = $this->getOrCreateCart($userId);
         $cartId = $cart['cartId'];
 
@@ -55,8 +60,18 @@ class Cart
         $stmt->execute([$cartId, $productId]);
         $existingItem = $stmt->fetch();
 
+        $currentQty = $existingItem ? (int)$existingItem['quantity'] : 0;
+        $newQuantity = $currentQty + $quantity;
+
+        if ($newQuantity > $stock) {
+            $canAdd = max(0, $stock - $currentQty);
+            $msg = $currentQty > 0
+                ? "Số lượng vượt quá tồn kho (kho còn {$stock}, giỏ hàng đã có {$currentQty}, chỉ có thể thêm tối đa {$canAdd})."
+                : "Số lượng vượt quá tồn kho (chỉ còn {$stock} sản phẩm).";
+            return ['success' => false, 'message' => $msg];
+        }
+
         if ($existingItem) {
-            $newQuantity = $existingItem['quantity'] + $quantity;
             $newSubTotal = $product['price'] * $newQuantity;
 
             $stmt = $this->db->prepare("UPDATE CartItem SET quantity = ?, subTotal = ? WHERE cartItemId = ?");
@@ -82,7 +97,7 @@ class Cart
         $cart = $this->getOrCreateCart($userId);
 
         $stmt = $this->db->prepare(
-            "SELECT ci.*, p.price FROM CartItem ci 
+            "SELECT ci.*, p.price, p.stockQuantity FROM CartItem ci 
              JOIN Product p ON ci.productId = p.productId 
              WHERE ci.cartItemId = ? AND ci.cartId = ?"
         );
@@ -95,6 +110,11 @@ class Cart
 
         if ($quantity <= 0) {
             return $this->removeItem($userId, $cartItemId);
+        }
+
+        $stock = (int)$item['stockQuantity'];
+        if ($quantity > $stock) {
+            return ['success' => false, 'message' => "Chỉ còn tối đa {$stock} sản phẩm trong kho."];
         }
 
         $newSubTotal = $item['price'] * $quantity;

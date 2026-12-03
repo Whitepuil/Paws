@@ -34,8 +34,9 @@
         .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
         .active-payment-card { border-color: #2563eb !important; background-color: #eff6ff !important; }
         .error-text { color: #ba1a1a; font-size: 13px; margin-top: 4px; display: none; }
-        .input-error { border-color: #ba1a1a !important; }
-        .field-error { color: #ba1a1a; font-size: 12px; margin-top: 4px; display: none; }
+        #checkout-form input:focus, #checkout-form select:focus { outline: none !important; border-color: #904521 !important; box-shadow: 0 0 0 3px rgba(144, 69, 33, 0.12) !important; --tw-ring-color: transparent !important; }
+        .input-error, .input-error:focus { border-color: #dc2626 !important; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important; --tw-ring-color: transparent !important; }
+        .field-error { color: #dc2626; font-size: 12px; margin-top: 5px; display: none; }
         select:disabled { background-color: #f3f4f6; cursor: not-allowed; color: #9ca3af; }
 </style>
 </head>
@@ -53,11 +54,12 @@
 <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">location_on</span>
 <h2 class="text-xl font-bold text-on-surface">1. Thông tin người nhận</h2>
 </div>
-<form id="checkout-form" class="space-y-6">
+<form id="checkout-form" class="space-y-6" novalidate>
 <div class="grid grid-cols-1 gap-6">
 <div>
 <label class="block text-label-md text-on-surface-variant mb-2">Họ và tên</label>
-<input id="recipient-name" class="w-full border-gray-200 p-3 rounded-xl focus:ring-primary focus:border-primary outline-none transition-all border" placeholder="Nhập đầy đủ họ và tên" type="text" required>
+<input id="recipient-name" class="w-full border-gray-200 p-3 rounded-xl outline-none transition-all border" placeholder="Nhập đầy đủ họ và tên" type="text">
+<p class="field-error" id="name-error">Vui lòng nhập họ và tên người nhận.</p>
 </div>
 </div>
 
@@ -95,21 +97,24 @@
 
 <div>
 <label class="block text-label-md text-on-surface-variant mb-2">Địa chỉ cụ thể</label>
-<input id="address-detail" class="w-full border-gray-200 p-3 rounded-xl focus:ring-primary focus:border-primary outline-none transition-all border" placeholder="Số nhà, tên đường, phường/xã..." type="text" required>
+<input id="address-detail" class="w-full border-gray-200 p-3 rounded-xl outline-none transition-all border" placeholder="Số nhà, tên đường, phường/xã..." type="text">
+<p class="field-error" id="address-detail-error">Vui lòng nhập địa chỉ cụ thể.</p>
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 <div>
 <label class="block text-label-md text-on-surface-variant mb-2">Tỉnh / Thành phố</label>
-<select id="address-city" class="w-full border-gray-200 p-3 rounded-xl focus:ring-primary focus:border-primary outline-none bg-white transition-all border" onchange="onProvinceChange()">
+<select id="address-city" class="w-full border-gray-200 p-3 rounded-xl outline-none bg-white transition-all border" onchange="onProvinceChange()">
 <option value="">-- Chọn Tỉnh / Thành phố --</option>
 </select>
+<p class="field-error" id="city-error">Vui lòng chọn Tỉnh / Thành phố.</p>
 </div>
 <div>
 <label class="block text-label-md text-on-surface-variant mb-2">Quận / Huyện</label>
-<select id="address-district" class="w-full border-gray-200 p-3 rounded-xl focus:ring-primary focus:border-primary outline-none bg-white transition-all border" disabled>
+<select id="address-district" class="w-full border-gray-200 p-3 rounded-xl outline-none bg-white transition-all border" disabled>
 <option value="">-- Chọn Tỉnh/TP trước --</option>
 </select>
+<p class="field-error" id="district-error">Vui lòng chọn Quận / Huyện.</p>
 </div>
 </div>
 
@@ -394,41 +399,83 @@ async function loadCheckoutSummary() {
 }
 
 // ============================================================
+// VALIDATE TỪNG Ô THÔNG TIN KHÁCH HÀNG (BLUR + INPUT + SUBMIT)
+// ============================================================
+const checkoutFieldRules = [
+    { id: 'recipient-name', errId: 'name-error', check: (v) => v.trim() === '' ? 'Vui lòng nhập họ và tên người nhận.' : '' },
+    { id: 'customer-phone', errId: 'phone-error', check: (v) => {
+        const t = v.trim();
+        if (t === '') return 'Vui lòng nhập số điện thoại.';
+        if (!t.startsWith('0')) return 'Số điện thoại phải bắt đầu bằng số 0.';
+        if (t.length < 10) return `Cần nhập thêm ${10 - t.length} chữ số nữa.`;
+        if (!phoneRegex.test(t)) return 'Số điện thoại phải bắt đầu bằng 0 và đủ 10 chữ số.';
+        return '';
+    }},
+    { id: 'customer-email', errId: 'email-error', check: (v) => {
+        const t = v.trim();
+        if (t !== '' && !emailRegex.test(t)) return 'Email không đúng định dạng (ví dụ: abc@def.xyz).';
+        return '';
+    }},
+    { id: 'address-detail', errId: 'address-detail-error', check: (v) => v.trim() === '' ? 'Vui lòng nhập địa chỉ cụ thể.' : '' },
+    { id: 'address-city', errId: 'city-error', check: (v) => v.trim() === '' ? 'Vui lòng chọn Tỉnh / Thành phố.' : '' },
+    { id: 'address-district', errId: 'district-error', check: (v) => v.trim() === '' ? 'Vui lòng chọn Quận / Huyện.' : '' },
+];
+
+function validateCheckoutField(rule) {
+    const el = document.getElementById(rule.id);
+    const err = document.getElementById(rule.errId);
+    if (!el || !err) return true;
+    const msg = rule.check(el.value);
+    if (msg) {
+        el.classList.add('input-error');
+        err.textContent = msg;
+        err.style.display = 'block';
+        return false;
+    } else {
+        el.classList.remove('input-error');
+        err.style.display = 'none';
+        return true;
+    }
+}
+
+checkoutFieldRules.forEach((rule) => {
+    const el = document.getElementById(rule.id);
+    if (!el) return;
+    el.addEventListener('blur', () => validateCheckoutField(rule));
+    const evt = el.tagName === 'SELECT' ? 'change' : 'input';
+    el.addEventListener(evt, () => {
+        const err = document.getElementById(rule.errId);
+        if (err && err.style.display === 'block') {
+            validateCheckoutField(rule);
+        }
+    });
+});
+
+// ============================================================
 // ĐẶT HÀNG
 // ============================================================
 async function submitOrder() {
     const errorEl = document.getElementById('checkout-error');
     errorEl.style.display = 'none';
 
-    const name     = document.getElementById('recipient-name').value.trim();
-    const phone    = document.getElementById('customer-phone').value.trim();
-    const email    = document.getElementById('customer-email').value.trim();
+    let allValid = true;
+    let firstInvalid = null;
+    for (const rule of checkoutFieldRules) {
+        if (!validateCheckoutField(rule)) {
+            allValid = false;
+            if (!firstInvalid) firstInvalid = document.getElementById(rule.id);
+        }
+    }
+    if (!allValid) {
+        if (firstInvalid) firstInvalid.focus();
+        return;
+    }
+
+    const name       = document.getElementById('recipient-name').value.trim();
+    const phone      = document.getElementById('customer-phone').value.trim();
     const addrDetail = document.getElementById('address-detail').value.trim();
-    const city     = document.getElementById('address-city').value.trim();
-    const district = document.getElementById('address-district').value.trim();
-
-    if (!name || !phone || !addrDetail || !city || !district) {
-        errorEl.textContent = 'Vui lòng điền đầy đủ thông tin giao hàng (bao gồm Quận/Huyện).';
-        errorEl.style.display = 'block';
-        return;
-    }
-
-    // Validate số điện thoại: bắt đầu bằng 0, đúng 10 chữ số
-    if (!phoneRegex.test(phone)) {
-        phoneError.textContent = 'Số điện thoại phải bắt đầu bằng 0 và đủ 10 chữ số.';
-        phoneError.style.display = 'block';
-        phoneInput.classList.add('input-error');
-        phoneInput.focus();
-        return;
-    }
-
-    // Validate email: không bắt buộc, nhưng nếu nhập phải đúng định dạng
-    if (email !== '' && !emailRegex.test(email)) {
-        emailError.style.display = 'block';
-        emailInput.classList.add('input-error');
-        emailInput.focus();
-        return;
-    }
+    const city       = document.getElementById('address-city').value.trim();
+    const district   = document.getElementById('address-district').value.trim();
 
     const shippingAddress = `${name} - ${addrDetail}, ${district}, ${city}`;
 
