@@ -102,7 +102,7 @@ CREATE TABLE IF NOT EXISTS OrderItem (
 
 -- Admin mặc định: username=admin / password=admin123
 INSERT IGNORE INTO User (username, passwordHash, email, fullName, role) VALUES
-('admin', '$2y$10$vgKMEVC0ht3sBp48XCnbdu00GsTzYBCHlJDxBTzWNEPBgAIvJUSiC', 'admin@pawspetals.vn', 'Admin Nguyễn', 'admin'),
+('admin', '$2y$10$vgKMEVC0ht3sBp48XCnbdu00GsTzYBCHlJDxBTzWNEPBgAIvJUSiC', 'admin@pawspetals.vn', 'Admin Châu', 'admin'),
 ('user1', '$2y$10$klSKx6yJd8R1uzbVKbO9.eeKu0lEvguSCZSa1JPcFpvApZxryDtiO', 'user1@pawspetals.vn', 'Khách Hàng Mẫu', 'user');
 
 INSERT IGNORE INTO Product (name, description, price, stockQuantity, category, imageUrl) VALUES

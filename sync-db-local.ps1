@@ -14,14 +14,18 @@ if (-not (Test-Path -LiteralPath $KeyPath)) {
 }
 
 $dumpFile = Join-Path $env:TEMP "petshop_db_sync.sql"
+$remoteTmp = "/tmp/petshop_db_sync.sql"
 
-Write-Host "[1/2] Pulling petshop_db from AWS ($ServerIp)..." -ForegroundColor Cyan
-$sqlLines = ssh -o BatchMode=yes -i $KeyPath "$SshUser@$ServerIp" "cd $RemoteDir && sudo docker compose -f docker-compose.prod.yml exec -T db mysqldump --default-character-set=utf8mb4 --single-transaction -uroot -p123456 petshop_db"
-[System.IO.File]::WriteAllText($dumpFile, ($sqlLines -join "`n"), (New-Object System.Text.UTF8Encoding $false))
+Write-Host "[1/3] Dumping petshop_db on AWS ($ServerIp)..." -ForegroundColor Cyan
+ssh -o BatchMode=yes -i $KeyPath "$SshUser@$ServerIp" "cd $RemoteDir && sudo docker compose -f docker-compose.prod.yml exec -T db mysqldump --default-character-set=utf8mb4 --single-transaction -uroot -p123456 petshop_db > $remoteTmp"
 
-Write-Host "[2/2] Importing into local MySQL (pho_cafe-db-1)..." -ForegroundColor Cyan
+Write-Host "[2/3] Downloading binary UTF-8 dump via SCP..." -ForegroundColor Cyan
+scp -o BatchMode=yes -i $KeyPath "$SshUser@${ServerIp}:$remoteTmp" $dumpFile
+ssh -o BatchMode=yes -i $KeyPath "$SshUser@$ServerIp" "rm -f $remoteTmp"
+
+Write-Host "[3/3] Importing into local MySQL (pho_cafe-db-1)..." -ForegroundColor Cyan
 docker cp $dumpFile pho_cafe-db-1:/tmp/petshop_db_sync.sql
-docker exec pho_cafe-db-1 sh -c "mysql --default-character-set=utf8mb4 -uroot -p123456 petshop_db < /tmp/petshop_db_sync.sql && rm /tmp/petshop_db_sync.sql"
+docker exec pho_cafe-db-1 sh -c "mysql --default-character-set=utf8mb4 -uroot -p123456 petshop_db < /tmp/petshop_db_sync.sql && rm -f /tmp/petshop_db_sync.sql"
 Remove-Item -LiteralPath $dumpFile -Force -ErrorAction SilentlyContinue
 
 Write-Host "Done! Open http://127.0.0.1 to inspect the synced database." -ForegroundColor Green
