@@ -9,19 +9,19 @@ $currentPage = basename($_SERVER['PHP_SELF'] ?? '');
 $isShop    = in_array($currentPage, ['products.php', 'product-detail.php', 'index.php']);
 $isOrders  = in_array($currentPage, ['orders.php', 'order-success.php']);
 
-$navActiveClass   = 'text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md';
-$navInactiveClass = 'text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md';
+$navActiveClass   = 'text-primary font-bold border-b-2 border-primary pb-1 text-[16px] leading-[24px]';
+$navInactiveClass = 'text-on-surface-variant hover:text-primary transition-colors duration-200 text-[16px] leading-[24px]';
 ?>
 <header class="sticky top-0 w-full z-50 bg-background/80 backdrop-blur-md transition-all duration-300 ease-in-out">
-<div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-<a class="font-headline-md text-headline-md font-bold text-primary flex items-center gap-2" href="/products.php">
+<div class="flex justify-between items-center h-20 px-4 md:px-10 max-w-[1280px] mx-auto">
+<a class="text-[24px] leading-[32px] font-bold text-primary flex items-center gap-2" href="/products.php">
 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pets</span>
                 Paws &amp; Petals
             </a>
 <div class="hidden md:flex flex-1 max-w-md mx-8">
 <div class="relative w-full">
 <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
-<input id="navbar-search" class="w-full pl-10 pr-4 py-2 bg-surface-container rounded-full border border-outline-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant" placeholder="Tìm kiếm sản phẩm..." type="text">
+<input id="navbar-search" class="w-full pl-10 pr-4 py-2 bg-surface-container rounded-full border border-outline-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors text-[14px] leading-[20px] text-on-surface placeholder:text-on-surface-variant" placeholder="Tìm kiếm sản phẩm..." type="text">
 </div>
 </div>
 <nav class="hidden md:flex items-center gap-6">
@@ -31,10 +31,10 @@ $navInactiveClass = 'text-on-surface-variant hover:text-primary transition-color
 </ul>
 </nav>
 <div class="flex items-center gap-4">
-<a class="js-guest-only hidden md:flex items-center gap-2 text-primary hover:text-primary-container transition-colors font-label-md text-label-md" href="/auth.php">
+<a class="js-guest-only hidden md:flex items-center gap-2 text-primary hover:text-primary-container transition-colors text-[14px] leading-[16px] font-semibold tracking-[0.01em]" href="/auth.php">
 <span class="material-symbols-outlined">account_circle</span><span>Đăng nhập</span>
 </a>
-<a class="js-user-only hidden md:flex items-center gap-2 text-primary hover:text-primary-container transition-colors font-label-md text-label-md cursor-pointer" onclick="Auth.logout()">
+<a class="js-user-only hidden md:flex items-center gap-2 text-primary hover:text-primary-container transition-colors text-[14px] leading-[16px] font-semibold tracking-[0.01em] cursor-pointer" onclick="Auth.logout()">
 <span class="material-symbols-outlined">account_circle</span><span class="js-username">Người dùng</span>
 </a>
 <a href="/cart.php" class="relative text-primary hover:text-primary-container transition-colors p-2">
