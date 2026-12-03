@@ -9,6 +9,12 @@ services:
       DB_NAME: petshop_db
       DB_USER: root
       DB_PASS: "123456"
+      APP_URL: ${APP_URL:-https://khuaai.netlify.app}
+      SMTP_HOST: ${SMTP_HOST:-smtp.gmail.com}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM_NAME: ${SMTP_FROM_NAME:-Paws & Petals}
     depends_on:
       db:
         condition: service_healthy

@@ -66,7 +66,9 @@ class User
     }
 
     /**
-     * Đăng nhập / tự động đăng ký bằng Google (1-click, email đã được Google xác thực)
+     * Đăng nhập / đăng ký bằng Google:
+     * - Tài khoản đã xác nhận (isVerified = 1): đăng nhập thẳng.
+     * - Tài khoản mới hoặc chưa xác nhận: tạo token xác nhận gửi email, chỉ cho vào shop khi bấm xác nhận.
      */
     public function loginWithGoogle(string $googleId, string $email, string $fullName): array
     {
@@ -78,28 +80,74 @@ class User
             $stmt = $this->db->prepare("SELECT * FROM User WHERE email = ?");
             $stmt->execute([$email]);
             $user = $stmt->fetch();
+        }
 
-            if ($user) {
+        if ($user && (int)($user['isVerified'] ?? 1) === 1) {
+            if (empty($user['googleId'])) {
                 $upd = $this->db->prepare("UPDATE User SET googleId = ? WHERE userId = ?");
                 $upd->execute([$googleId, $user['userId']]);
                 $user['googleId'] = $googleId;
-            } else {
-                $username = $this->generateUniqueUsername($email);
-                $displayName = trim($fullName) !== '' ? trim($fullName) : $username;
+            }
+            $auth = $this->issueAuthResult($user);
+            $auth['status'] = 'logged_in';
+            return $auth;
+        }
 
-                $ins = $this->db->prepare(
-                    "INSERT INTO User (username, passwordHash, googleId, email, fullName, role) VALUES (?, NULL, ?, ?, ?, 'user')"
-                );
-                if (!$ins->execute([$username, $googleId, $email, $displayName])) {
-                    return ['success' => false, 'message' => 'Không thể tạo tài khoản Google, vui lòng thử lại.'];
-                }
+        $verifyToken = bin2hex(random_bytes(32));
+        $verifyExpiresAt = date('Y-m-d H:i:s', time() + 900); // 15 phút
+        $displayName = trim($fullName) !== '' ? trim($fullName) : explode('@', $email)[0];
 
-                $userId = (int)$this->db->lastInsertId();
-                $stmt = $this->db->prepare("SELECT * FROM User WHERE userId = ?");
-                $stmt->execute([$userId]);
-                $user = $stmt->fetch();
+        if ($user) {
+            $upd = $this->db->prepare(
+                "UPDATE User SET googleId = ?, verifyToken = ?, verifyExpiresAt = ? WHERE userId = ?"
+            );
+            $upd->execute([$googleId, $verifyToken, $verifyExpiresAt, $user['userId']]);
+        } else {
+            $username = $this->generateUniqueUsername($email);
+            $ins = $this->db->prepare(
+                "INSERT INTO User (username, passwordHash, googleId, email, fullName, role, isVerified, verifyToken, verifyExpiresAt)
+                 VALUES (?, NULL, ?, ?, ?, 'user', 0, ?, ?)"
+            );
+            if (!$ins->execute([$username, $googleId, $email, $displayName, $verifyToken, $verifyExpiresAt])) {
+                return ['success' => false, 'message' => 'Không thể tạo tài khoản Google, vui lòng thử lại.'];
             }
         }
+
+        return [
+            'success' => true,
+            'status' => 'pending_verification',
+            'email' => $email,
+            'fullName' => $displayName,
+            'verifyToken' => $verifyToken,
+        ];
+    }
+
+    /**
+     * Xác nhận link từ email khi đăng ký bằng Google -> kích hoạt & cấp JWT đăng nhập
+     */
+    public function verifyGoogleToken(string $token): array
+    {
+        if (trim($token) === '') {
+            return ['success' => false, 'message' => 'Thiếu mã xác nhận.'];
+        }
+
+        $stmt = $this->db->prepare("SELECT * FROM User WHERE verifyToken = ?");
+        $stmt->execute([$token]);
+        $user = $stmt->fetch();
+
+        if (!$user) {
+            return ['success' => false, 'message' => 'Liên kết xác nhận không hợp lệ hoặc đã được sử dụng.'];
+        }
+
+        if (empty($user['verifyExpiresAt']) || strtotime($user['verifyExpiresAt']) < time()) {
+            return ['success' => false, 'message' => 'Liên kết xác nhận đã hết hạn. Vui lòng quay lại trang đăng nhập và bấm Google lại.'];
+        }
+
+        $upd = $this->db->prepare(
+            "UPDATE User SET isVerified = 1, verifyToken = NULL, verifyExpiresAt = NULL WHERE userId = ?"
+        );
+        $upd->execute([$user['userId']]);
+        $user['isVerified'] = 1;
 
         return $this->issueAuthResult($user);
     }

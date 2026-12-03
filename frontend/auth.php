@@ -180,6 +180,7 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
 </div>
 </div>
 <p class="error-text text-center mt-2" id="google-error"></p>
+<div id="google-pending-box" class="hidden mt-4 p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-sm leading-relaxed text-center"></div>
 </div>
 </main>
 </div>
@@ -298,7 +299,9 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
 
     async function handleGoogleCredential(response) {
         const errorEl = document.getElementById('google-error');
+        const pendingBox = document.getElementById('google-pending-box');
         errorEl.style.display = 'none';
+        pendingBox.classList.add('hidden');
 
         if (!response || !response.credential) {
             errorEl.textContent = 'Không nhận được thông tin xác thực từ Google.';
@@ -314,6 +317,13 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
         if (!res.success) {
             errorEl.textContent = res.message || 'Đăng nhập Google thất bại.';
             errorEl.style.display = 'block';
+            return;
+        }
+
+        if (res.data && res.data.status === 'pending_verification') {
+            pendingBox.innerHTML = `Chúng tôi đã gửi email xác nhận tới <strong>${res.data.email}</strong>.<br>Vui lòng mở Gmail và bấm nút <strong>Xác nhận &amp; Vào Shop</strong> (hiệu lực 15 phút) để hoàn tất đăng ký.`;
+            pendingBox.classList.remove('hidden');
+            showToast('Đã gửi email xác nhận!');
             return;
         }
 

@@ -17,6 +17,9 @@ CREATE TABLE IF NOT EXISTS User (
     email VARCHAR(100) NOT NULL UNIQUE,
     fullName VARCHAR(100) NOT NULL,
     role ENUM('admin', 'user') NOT NULL DEFAULT 'user',
+    isVerified TINYINT(1) NOT NULL DEFAULT 1,
+    verifyToken VARCHAR(64) NULL,
+    verifyExpiresAt DATETIME NULL,
     createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
