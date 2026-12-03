@@ -1,16 +1,16 @@
 <?php
 /**
  * POST /api/auth/reset-password
- * Nhận { email, otp, newPassword } -> xác thực OTP 6 số và đổi mật khẩu mới
+ * Nhận { username, otp, newPassword } -> xác thực lại OTP 6 số và đổi mật khẩu mới (Bước 3)
  */
 
 $input = getJsonInput();
-$email = trim($input['email'] ?? '');
+$username = trim($input['username'] ?? '');
 $otp = trim($input['otp'] ?? '');
 $newPassword = (string)($input['newPassword'] ?? '');
 
-if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    jsonError('Vui lòng nhập email hợp lệ.', 400);
+if ($username === '') {
+    jsonError('Thiếu tên tài khoản.', 400);
 }
 
 if (!preg_match('/^\d{6}$/', $otp)) {
@@ -22,7 +22,7 @@ if (strlen($newPassword) < 6) {
 }
 
 $userModel = new User();
-$result = $userModel->resetPasswordWithOtp($email, $otp, $newPassword);
+$result = $userModel->resetPasswordWithOtp($username, $otp, $newPassword);
 
 if (!$result['success']) {
     jsonError($result['message'], 400);

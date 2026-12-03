@@ -50,6 +50,11 @@ try {
         require __DIR__ . '/auth/forgot_password.php';
         exit;
     }
+    // POST /api/auth/verify-reset-otp
+    if ($resource === 'auth' && ($segments[1] ?? '') === 'verify-reset-otp' && $method === 'POST') {
+        require __DIR__ . '/auth/verify_reset_otp.php';
+        exit;
+    }
     // POST /api/auth/reset-password
     if ($resource === 'auth' && ($segments[1] ?? '') === 'reset-password' && $method === 'POST') {
         require __DIR__ . '/auth/reset_password.php';

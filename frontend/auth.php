@@ -203,33 +203,45 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
 </footer>
 </div>
 </div>
-<!-- Modal Quên mật khẩu (OTP 6 số) -->
+<!-- Modal Quên mật khẩu (3 bước: Tên tài khoản -> OTP 6 số -> Mật khẩu mới) -->
 <div id="forgot-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
   <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-7 relative border border-outline-variant/40">
     <button type="button" onclick="closeForgotModal()" class="absolute top-4 right-4 text-secondary hover:text-on-surface">
       <span class="material-symbols-outlined">close</span>
     </button>
     <h3 class="text-xl font-bold text-on-background mb-1">Quên mật khẩu</h3>
-    <p class="text-sm text-secondary mb-5" id="forgot-subtitle">Nhập email đã đăng ký để nhận mã OTP 6 số.</p>
+    <p class="text-sm text-secondary mb-5" id="forgot-subtitle">Nhập tên tài khoản cần khôi phục mật khẩu.</p>
 
-    <!-- Bước 1: Nhập Email -->
-    <form id="form-forgot-step1" class="space-y-4" novalidate>
+    <!-- Bước 1: Nhập Tên tài khoản -->
+    <form id="form-forgot-step1" class="space-y-4" autocomplete="off" novalidate>
       <div>
-        <label class="block text-sm font-semibold text-on-surface-variant mb-1.5" for="forgot-email">Email</label>
-        <input id="forgot-email" type="email" placeholder="Nhập email tài khoản của bạn" class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring text-sm text-on-surface"/>
-        <p class="text-xs text-red-600 mt-1.5 hidden" id="err-forgot-email"></p>
+        <label class="block text-sm font-semibold text-on-surface-variant mb-1.5" for="forgot-username">Tên người dùng</label>
+        <input id="forgot-username" type="text" placeholder="Nhập tên đăng nhập của bạn" class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring text-sm text-on-surface"/>
+        <p class="text-xs text-red-600 mt-1.5 hidden" id="err-forgot-username"></p>
       </div>
       <p class="text-xs text-red-600 hidden" id="forgot-step1-error"></p>
-      <button id="forgot-send-btn" type="submit" class="w-full h-12 bg-primary text-on-primary rounded-xl font-semibold text-sm hover:opacity-90 transition-all">Gửi mã OTP</button>
+      <button id="forgot-send-btn" type="submit" class="w-full h-12 bg-primary text-on-primary rounded-xl font-semibold text-sm hover:opacity-90 transition-all">Tiếp theo</button>
     </form>
 
-    <!-- Bước 2: Nhập OTP 6 số + Mật khẩu mới -->
-    <form id="form-forgot-step2" class="space-y-4 hidden" novalidate>
-      <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900" id="forgot-otp-info"></div>
+    <!-- Bước 2: Nhập OTP 6 số + Đếm ngược 3 phút gửi lại -->
+    <form id="form-forgot-step2" class="space-y-4 hidden" autocomplete="off" novalidate>
+      <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed" id="forgot-otp-info"></div>
       <div>
         <label class="block text-sm font-semibold text-on-surface-variant mb-1.5" for="forgot-otp">Mã OTP (6 chữ số)</label>
         <input id="forgot-otp" type="text" maxlength="6" inputmode="numeric" placeholder="Nhập 6 số từ email" class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring text-center tracking-[0.4em] font-bold text-base text-on-surface"/>
         <p class="text-xs text-red-600 mt-1.5 hidden" id="err-forgot-otp"></p>
+      </div>
+      <p class="text-xs text-red-600 hidden" id="forgot-step2-error"></p>
+      <div class="flex gap-3 pt-1">
+        <button id="forgot-resend-btn" type="button" onclick="resendForgotOtp()" disabled class="px-4 h-12 rounded-xl border border-outline-variant text-xs font-semibold text-secondary hover:bg-surface-container disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap">Gửi lại (03:00)</button>
+        <button id="forgot-verify-btn" type="submit" class="flex-1 h-12 bg-primary text-on-primary rounded-xl font-semibold text-sm hover:opacity-90 transition-all">Xác nhận OTP</button>
+      </div>
+    </form>
+
+    <!-- Bước 3: Nhập mật khẩu mới & Xác nhận mật khẩu -->
+    <form id="form-forgot-step3" class="space-y-4 hidden" autocomplete="off" novalidate>
+      <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800">
+        Xác thực OTP thành công! Vui lòng đặt mật khẩu mới cho tài khoản của bạn.
       </div>
       <div>
         <label class="block text-sm font-semibold text-on-surface-variant mb-1.5" for="forgot-new-password">Mật khẩu mới</label>
@@ -241,11 +253,8 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
         <input id="forgot-confirm-password" type="password" placeholder="Nhập lại mật khẩu mới" class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring text-sm text-on-surface"/>
         <p class="text-xs text-red-600 mt-1.5 hidden" id="err-forgot-confirm-password"></p>
       </div>
-      <p class="text-xs text-red-600 hidden" id="forgot-step2-error"></p>
-      <div class="flex gap-3 pt-1">
-        <button type="button" onclick="backToForgotStep1()" class="px-4 h-12 rounded-xl border border-outline-variant text-sm font-medium text-secondary hover:bg-surface-container">Gửi lại</button>
-        <button id="forgot-reset-btn" type="submit" class="flex-1 h-12 bg-primary text-on-primary rounded-xl font-semibold text-sm hover:opacity-90 transition-all">Đặt lại mật khẩu</button>
-      </div>
+      <p class="text-xs text-red-600 hidden" id="forgot-step3-error"></p>
+      <button id="forgot-reset-btn" type="submit" class="w-full h-12 bg-primary text-on-primary rounded-xl font-semibold text-sm hover:opacity-90 transition-all">Đặt lại mật khẩu</button>
     </form>
   </div>
 </div>
@@ -340,12 +349,7 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
             if (v !== document.getElementById('reg-password').value) return 'Mật khẩu xác nhận không khớp.';
             return '';
         },
-        'forgot-email': (v) => {
-            const t = v.trim();
-            if (t === '') return 'Vui lòng nhập email đã đăng ký.';
-            if (!emailRegex.test(t)) return 'Địa chỉ email không đúng định dạng.';
-            return '';
-        },
+        'forgot-username': (v) => v.trim() === '' ? 'Vui lòng nhập tên tài khoản.' : '',
         'forgot-otp': (v) => {
             const t = v.trim();
             if (t === '') return 'Vui lòng nhập mã OTP 6 chữ số.';
@@ -473,26 +477,74 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
         document.getElementById('login-username').value = username;
     });
 
-    // ===================== QUÊN MẬT KHẨU (OTP 6 SỐ) =====================
-    let forgotEmailValue = '';
+    // ===================== QUÊN MẬT KHẨU (3 BƯỚC + COOLDOWN 3 PHÚT + OTP 5 PHÚT) =====================
+    let forgotUsernameValue = '';
+    let forgotVerifiedOtp = '';
+    let resendTimerId = null;
+
+    function stopResendTimer() {
+        if (resendTimerId) {
+            clearInterval(resendTimerId);
+            resendTimerId = null;
+        }
+    }
+
+    function startResendCooldown(seconds) {
+        stopResendTimer();
+        let left = Math.max(0, parseInt(seconds, 10) || 180);
+        const btn = document.getElementById('forgot-resend-btn');
+
+        const render = () => {
+            if (left <= 0) {
+                stopResendTimer();
+                btn.disabled = false;
+                btn.textContent = 'Gửi lại mã';
+                return;
+            }
+            btn.disabled = true;
+            const mm = String(Math.floor(left / 60)).padStart(2, '0');
+            const ss = String(left % 60).padStart(2, '0');
+            btn.textContent = `Gửi lại (${mm}:${ss})`;
+        };
+
+        render();
+        if (left > 0) {
+            resendTimerId = setInterval(() => {
+                left--;
+                render();
+            }, 1000);
+        }
+    }
 
     function openForgotModal() {
         document.getElementById('forgot-modal').classList.remove('hidden');
         backToForgotStep1();
-        document.getElementById('forgot-email').focus();
+        document.getElementById('forgot-username').value = '';
+        document.getElementById('forgot-username').focus();
     }
 
     function closeForgotModal() {
+        stopResendTimer();
         document.getElementById('forgot-modal').classList.add('hidden');
     }
 
     function backToForgotStep1() {
+        stopResendTimer();
+        forgotUsernameValue = '';
+        forgotVerifiedOtp = '';
         document.getElementById('form-forgot-step1').classList.remove('hidden');
         document.getElementById('form-forgot-step2').classList.add('hidden');
-        document.getElementById('forgot-subtitle').textContent = 'Nhập email đã đăng ký để nhận mã OTP 6 số.';
-        document.getElementById('forgot-step1-error').classList.add('hidden');
-        document.getElementById('forgot-step2-error').classList.add('hidden');
-        ['forgot-email', 'forgot-otp', 'forgot-new-password', 'forgot-confirm-password'].forEach((id) => setFieldError(id, ''));
+        document.getElementById('form-forgot-step3').classList.add('hidden');
+        document.getElementById('forgot-subtitle').textContent = 'Nhập tên tài khoản cần khôi phục mật khẩu.';
+        ['forgot-step1-error', 'forgot-step2-error', 'forgot-step3-error'].forEach((id) => document.getElementById(id).classList.add('hidden'));
+        ['forgot-username', 'forgot-otp', 'forgot-new-password', 'forgot-confirm-password'].forEach((id) => setFieldError(id, ''));
+    }
+
+    async function requestForgotOtp(username) {
+        return await apiRequest('/auth/forgot-password', {
+            method: 'POST',
+            body: JSON.stringify({ username }),
+        });
     }
 
     document.getElementById('form-forgot-step1').addEventListener('submit', async (e) => {
@@ -500,20 +552,17 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
         const errBox = document.getElementById('forgot-step1-error');
         errBox.classList.add('hidden');
 
-        if (!validateFields(['forgot-email'])) return;
+        if (!validateFields(['forgot-username'])) return;
 
-        const email = document.getElementById('forgot-email').value.trim();
+        const username = document.getElementById('forgot-username').value.trim();
         const btn = document.getElementById('forgot-send-btn');
         btn.disabled = true;
-        btn.textContent = 'Đang gửi mã OTP...';
+        btn.textContent = 'Đang xử lý...';
 
-        const res = await apiRequest('/auth/forgot-password', {
-            method: 'POST',
-            body: JSON.stringify({ email }),
-        });
+        const res = await requestForgotOtp(username);
 
         btn.disabled = false;
-        btn.textContent = 'Gửi mã OTP';
+        btn.textContent = 'Tiếp theo';
 
         if (!res.success) {
             errBox.textContent = res.message || 'Không thể gửi mã OTP.';
@@ -521,26 +570,94 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
             return;
         }
 
-        forgotEmailValue = email;
-        document.getElementById('forgot-otp-info').innerHTML = `Đã gửi mã OTP 6 số tới <strong>${email}</strong> (hiệu lực 10 phút, tối đa 5 lần nhập sai).`;
-        document.getElementById('forgot-subtitle').textContent = 'Nhập mã OTP và mật khẩu mới cho tài khoản của bạn.';
+        forgotUsernameValue = username;
+        const masked = (res.data && res.data.maskedEmail) ? res.data.maskedEmail : '********@gmail.com';
+        const cooldown = (res.data && res.data.cooldownSeconds) ? res.data.cooldownSeconds : 180;
+
+        document.getElementById('forgot-otp-info').innerHTML = `Đã gửi mã OTP 6 số (hiệu lực <strong>5 phút</strong>) tới email <strong>${masked}</strong>. Vui lòng kiểm tra hộp thư để nhập mã.`;
+        document.getElementById('forgot-subtitle').textContent = 'Nhập mã OTP 6 số vừa được gửi về email của bạn.';
         document.getElementById('form-forgot-step1').classList.add('hidden');
         document.getElementById('form-forgot-step2').classList.remove('hidden');
         document.getElementById('forgot-otp').value = '';
-        document.getElementById('forgot-new-password').value = '';
-        document.getElementById('forgot-confirm-password').value = '';
+        setFieldError('forgot-otp', '');
+        document.getElementById('forgot-step2-error').classList.add('hidden');
+        startResendCooldown(cooldown);
         document.getElementById('forgot-otp').focus();
-        showToast('Đã gửi mã OTP về email!');
     });
+
+    async function resendForgotOtp() {
+        if (!forgotUsernameValue) return;
+        const errBox = document.getElementById('forgot-step2-error');
+        errBox.classList.add('hidden');
+
+        const btn = document.getElementById('forgot-resend-btn');
+        btn.disabled = true;
+        btn.textContent = 'Đang gửi...';
+
+        const res = await requestForgotOtp(forgotUsernameValue);
+        if (!res.success) {
+            const left = res.data && res.data.cooldownRemaining ? res.data.cooldownRemaining : 0;
+            if (left > 0) {
+                startResendCooldown(left);
+            } else {
+                btn.disabled = false;
+                btn.textContent = 'Gửi lại mã';
+            }
+            errBox.textContent = res.message || 'Không thể gửi lại mã OTP.';
+            errBox.classList.remove('hidden');
+            return;
+        }
+
+        startResendCooldown((res.data && res.data.cooldownSeconds) ? res.data.cooldownSeconds : 180);
+        showToast('Đã gửi lại mã OTP mới!');
+    }
 
     document.getElementById('form-forgot-step2').addEventListener('submit', async (e) => {
         e.preventDefault();
         const errBox = document.getElementById('forgot-step2-error');
         errBox.classList.add('hidden');
 
-        if (!validateFields(['forgot-otp', 'forgot-new-password', 'forgot-confirm-password'])) return;
+        if (!validateFields(['forgot-otp'])) return;
 
         const otp = document.getElementById('forgot-otp').value.trim();
+        const btn = document.getElementById('forgot-verify-btn');
+        btn.disabled = true;
+        btn.textContent = 'Đang kiểm tra...';
+
+        const res = await apiRequest('/auth/verify-reset-otp', {
+            method: 'POST',
+            body: JSON.stringify({ username: forgotUsernameValue, otp }),
+        });
+
+        btn.disabled = false;
+        btn.textContent = 'Xác nhận OTP';
+
+        if (!res.success) {
+            errBox.textContent = res.message || 'Mã OTP không đúng.';
+            errBox.classList.remove('hidden');
+            return;
+        }
+
+        forgotVerifiedOtp = otp;
+        stopResendTimer();
+        document.getElementById('form-forgot-step2').classList.add('hidden');
+        document.getElementById('form-forgot-step3').classList.remove('hidden');
+        document.getElementById('forgot-subtitle').textContent = 'Nhập mật khẩu mới cho tài khoản của bạn.';
+        document.getElementById('forgot-new-password').value = '';
+        document.getElementById('forgot-confirm-password').value = '';
+        setFieldError('forgot-new-password', '');
+        setFieldError('forgot-confirm-password', '');
+        document.getElementById('forgot-step3-error').classList.add('hidden');
+        document.getElementById('forgot-new-password').focus();
+    });
+
+    document.getElementById('form-forgot-step3').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById('forgot-step3-error');
+        errBox.classList.add('hidden');
+
+        if (!validateFields(['forgot-new-password', 'forgot-confirm-password'])) return;
+
         const newPassword = document.getElementById('forgot-new-password').value;
         const btn = document.getElementById('forgot-reset-btn');
         btn.disabled = true;
@@ -548,7 +665,7 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
 
         const res = await apiRequest('/auth/reset-password', {
             method: 'POST',
-            body: JSON.stringify({ email: forgotEmailValue, otp, newPassword }),
+            body: JSON.stringify({ username: forgotUsernameValue, otp: forgotVerifiedOtp, newPassword }),
         });
 
         btn.disabled = false;

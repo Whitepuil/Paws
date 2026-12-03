@@ -153,21 +153,60 @@ class User
     }
 
     /**
-     * Tạo mã OTP 6 số đặt lại mật khẩu (hiệu lực 10 phút, tối đa 5 lần nhập sai)
+     * Che email: hiện tối đa 5 ký tự cuối trước @, che phần đầu bằng dấu *
+     * Ví dụ: khang0911181204@gmail.com -> **********181204@gmail.com
      */
-    public function createPasswordResetOtp(string $email): array
+    public static function maskEmail(string $email): string
     {
-        $stmt = $this->db->prepare("SELECT userId, email, fullName FROM User WHERE email = ?");
-        $stmt->execute([$email]);
+        $parts = explode('@', $email, 2);
+        if (count($parts) !== 2) return '*****@***.***';
+        [$local, $domain] = $parts;
+        $len = strlen($local);
+        if ($len <= 2) {
+            return str_repeat('*', $len) . '@' . $domain;
+        }
+        $visible = $len > 5 ? 5 : max(2, $len - 2);
+        $maskedLen = max(5, $len - $visible);
+        return str_repeat('*', $maskedLen) . substr($local, -$visible) . '@' . $domain;
+    }
+
+    /**
+     * Tạo mã OTP 6 số theo username (hiệu lực 5 phút, cooldown gửi lại 3 phút, tối đa 5 lần nhập sai)
+     */
+    public function createPasswordResetOtpByUsername(string $username): array
+    {
+        $stmt = $this->db->prepare("SELECT userId, username, email, fullName, role, resetOtpExpiresAt FROM User WHERE username = ?");
+        $stmt->execute([$username]);
         $user = $stmt->fetch();
 
-        if (!$user) {
-            return ['success' => false, 'message' => 'Email này chưa được đăng ký trong hệ thống.'];
+        // Không tiết lộ tài khoản có tồn tại hay không (chống dò tài khoản/email)
+        if (!$user || $user['role'] === 'admin') {
+            return [
+                'success' => true,
+                'shouldSend' => false,
+                'maskedEmail' => '********@gmail.com',
+                'cooldownSeconds' => 180,
+            ];
+        }
+
+        // Kiểm tra cooldown 3 phút (180 giây) dựa trên thời điểm gửi trước đó (expiresAt - 300s)
+        if (!empty($user['resetOtpExpiresAt'])) {
+            $sentAt = strtotime($user['resetOtpExpiresAt']) - 300;
+            $elapsed = time() - $sentAt;
+            if ($elapsed >= 0 && $elapsed < 180) {
+                $remaining = 180 - $elapsed;
+                return [
+                    'success' => false,
+                    'cooldown' => true,
+                    'cooldownRemaining' => $remaining,
+                    'message' => "Vui lòng đợi {$remaining} giây nữa mới có thể yêu cầu gửi lại mã OTP.",
+                ];
+            }
         }
 
         $otp = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);
         $otpHash = password_hash($otp, PASSWORD_BCRYPT);
-        $expiresAt = date('Y-m-d H:i:s', time() + 600); // 10 phút
+        $expiresAt = date('Y-m-d H:i:s', time() + 300); // 5 phút
 
         $upd = $this->db->prepare(
             "UPDATE User SET resetOtpHash = ?, resetOtpExpiresAt = ?, resetOtpAttempts = 0 WHERE userId = ?"
@@ -176,35 +215,34 @@ class User
 
         return [
             'success' => true,
+            'shouldSend' => true,
             'email' => $user['email'],
             'fullName' => $user['fullName'],
+            'maskedEmail' => self::maskEmail($user['email']),
             'otp' => $otp,
+            'cooldownSeconds' => 180,
         ];
     }
 
     /**
-     * Xác thực mã OTP 6 số và cập nhật mật khẩu mới
+     * Kiểm tra mã OTP 6 số theo username (Bước 2 trước khi sang bước nhập mật khẩu mới)
      */
-    public function resetPasswordWithOtp(string $email, string $otp, string $newPassword): array
+    public function verifyPasswordResetOtp(string $username, string $otp): array
     {
-        if (strlen($newPassword) < 6) {
-            return ['success' => false, 'message' => 'Mật khẩu mới phải có ít nhất 6 ký tự.'];
-        }
-
         $stmt = $this->db->prepare(
-            "SELECT userId, resetOtpHash, resetOtpExpiresAt, resetOtpAttempts FROM User WHERE email = ?"
+            "SELECT userId, resetOtpHash, resetOtpExpiresAt, resetOtpAttempts FROM User WHERE username = ?"
         );
-        $stmt->execute([$email]);
+        $stmt->execute([$username]);
         $user = $stmt->fetch();
 
         if (!$user || empty($user['resetOtpHash'])) {
-            return ['success' => false, 'message' => 'Không có yêu cầu đặt lại mật khẩu hoặc mã OTP đã hết hiệu lực.'];
+            return ['success' => false, 'message' => 'Mã OTP không đúng hoặc đã hết hiệu lực.'];
         }
 
         if (empty($user['resetOtpExpiresAt']) || strtotime($user['resetOtpExpiresAt']) < time()) {
             $this->db->prepare("UPDATE User SET resetOtpHash = NULL, resetOtpExpiresAt = NULL, resetOtpAttempts = 0 WHERE userId = ?")
                      ->execute([$user['userId']]);
-            return ['success' => false, 'message' => 'Mã OTP đã hết hạn (quá 10 phút). Vui lòng gửi lại mã mới.'];
+            return ['success' => false, 'message' => 'Mã OTP đã hết hạn (quá 5 phút). Vui lòng gửi lại mã mới.'];
         }
 
         $attempts = (int)($user['resetOtpAttempts'] ?? 0);
@@ -224,13 +262,30 @@ class User
             $this->db->prepare("UPDATE User SET resetOtpAttempts = ? WHERE userId = ?")
                      ->execute([$attempts, $user['userId']]);
             $left = 5 - $attempts;
-            return ['success' => false, 'message' => "Mã OTP không đúng. Bạn còn $left lần thử."];
+            return ['success' => false, 'message' => "Mã OTP không đúng. Bạn còn {$left} lần thử."];
+        }
+
+        return ['success' => true, 'userId' => (int)$user['userId']];
+    }
+
+    /**
+     * Xác thực lại OTP theo username và cập nhật mật khẩu mới (Bước 3)
+     */
+    public function resetPasswordWithOtp(string $username, string $otp, string $newPassword): array
+    {
+        if (strlen($newPassword) < 6) {
+            return ['success' => false, 'message' => 'Mật khẩu mới phải có ít nhất 6 ký tự.'];
+        }
+
+        $check = $this->verifyPasswordResetOtp($username, $otp);
+        if (!$check['success']) {
+            return $check;
         }
 
         $newHash = password_hash($newPassword, PASSWORD_BCRYPT);
         $this->db->prepare(
             "UPDATE User SET passwordHash = ?, resetOtpHash = NULL, resetOtpExpiresAt = NULL, resetOtpAttempts = 0 WHERE userId = ?"
-        )->execute([$newHash, $user['userId']]);
+        )->execute([$newHash, $check['userId']]);
 
         return ['success' => true, 'message' => 'Đặt lại mật khẩu thành công! Bạn có thể đăng nhập bằng mật khẩu mới.'];
     }
