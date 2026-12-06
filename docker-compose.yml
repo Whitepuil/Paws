@@ -1,3 +1,5 @@
+name: paws
+
 services:
   web:
     build: .

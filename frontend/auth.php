@@ -8,7 +8,7 @@ require_once __DIR__ . '/config/config.php';
 <?php include __DIR__ . '/includes/partials/favicon.php'; ?>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Paws &amp; Parlor - Đăng nhập / Đăng ký</title>
+<title>Paws &amp; Petals - Đăng nhập / Đăng ký</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
@@ -89,7 +89,7 @@ require_once __DIR__ . '/config/config.php';
 <span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1; font-size: 24px;">pets</span>
 </div>
 <h2 class="font-headline-xl text-headline-xl text-white mb-4 drop-shadow-md">Nơi thú cưng của bạn được tỏa sáng.</h2>
-<p class="font-body-lg text-body-lg text-white/90 font-light">Trải nghiệm dịch vụ chăm sóc thú cưng đẳng cấp, tận tâm và chuyên nghiệp nhất với Paws &amp; Parlor.</p>
+<p class="font-body-lg text-body-lg text-white/90 font-light">Trải nghiệm dịch vụ chăm sóc thú cưng đẳng cấp, tận tâm và chuyên nghiệp nhất với Paws &amp; Petals.</p>
 </div>
 </div>
 </div>
@@ -100,7 +100,7 @@ require_once __DIR__ . '/config/config.php';
 <div class="w-16 h-16 bg-primary-container/10 rounded-2xl flex items-center justify-center mb-4 border border-primary-container/20">
 <span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1; font-size: 32px;">pets</span>
 </div>
-<h1 class="font-headline-xl-mobile text-headline-xl-mobile text-on-background">Paws &amp; Parlor</h1>
+<h1 class="font-headline-xl-mobile text-headline-xl-mobile text-on-background">Paws &amp; Petals</h1>
 <p class="font-body-md text-body-md text-secondary mt-2">Hệ thống chăm sóc thú cưng cao cấp</p>
 </div>
 <div class="bg-surface-container p-1 rounded-xl flex mb-8 animate-fade-in-up-delay-1">
@@ -199,7 +199,7 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
 <div class="flex gap-4 font-label-sm text-label-sm text-secondary">
 <a class="hover:text-primary transition-colors" href="#">Chính sách bảo mật</a><span>•</span><a class="hover:text-primary transition-colors" href="#">Điều khoản dịch vụ</a>
 </div>
-<p class="font-label-sm text-label-sm text-outline">© 2024 Paws &amp; Parlor. All rights reserved.</p>
+<p class="font-label-sm text-label-sm text-outline">© 2024 Paws &amp; Petals. All rights reserved.</p>
 </footer>
 </div>
 </div>

@@ -5,7 +5,7 @@
 <?php include __DIR__ . '/includes/partials/favicon.php'; ?>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Giỏ hàng | Paws &amp; Petals Luxury Pet Spa</title>
+<title>Giỏ hàng | Paws &amp; Petals</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
