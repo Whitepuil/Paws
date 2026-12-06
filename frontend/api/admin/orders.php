@@ -45,6 +45,9 @@ $stmtItems = $db->prepare(
 );
 
 foreach ($orders as &$order) {
+    $order['orderId']     = (int)$order['orderId'];
+    $order['userId']      = (int)$order['userId'];
+    $order['totalAmount'] = (int)$order['totalAmount'];
     $stmtItems->execute([$order['orderId']]);
     $itemInfo = $stmtItems->fetch();
     $order['itemCount'] = (int)$itemInfo['itemCount'];

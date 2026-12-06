@@ -1,6 +1,10 @@
 <?php
 require_once __DIR__ . '/config/config.php';
-// Nếu đã đăng nhập thì chuyển về trang chủ
+$currentUser = getCurrentUser();
+if ($currentUser) {
+    header('Location: ' . (($currentUser['role'] ?? '') === 'admin' ? '/admin/dashboard.php' : '/products.php'));
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -9,62 +13,10 @@ require_once __DIR__ . '/config/config.php';
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Paws &amp; Petals - Đăng nhập / Đăng ký</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="stylesheet" href="<?= htmlspecialchars(asset_url('/assets/css/tailwind.css')) ?>"/>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "surface-container-lowest": "#ffffff", "tertiary-container": "#74736e",
-                        "on-primary-container": "#fff9f8", "on-primary-fixed": "#360f00",
-                        "on-secondary": "#ffffff", "on-error": "#ffffff", "error": "#ba1a1a",
-                        "primary-container": "#af5d37", "surface": "#fff8f5", "on-background": "#1e1b18",
-                        "primary-fixed": "#ffdbcd", "secondary-container": "#f0e0cc",
-                        "inverse-on-surface": "#f8efea", "surface-dim": "#e1d8d4", "surface-variant": "#e9e1dc",
-                        "on-primary-fixed-variant": "#77320f", "primary-fixed-dim": "#ffb596",
-                        "surface-container-low": "#fbf2ed", "background": "#fff8f5",
-                        "surface-container-high": "#efe6e2", "secondary-fixed-dim": "#d3c4b1",
-                        "on-secondary-fixed": "#221a0e", "inverse-primary": "#ffb596",
-                        "surface-tint": "#954925", "on-surface-variant": "#54433c",
-                        "on-error-container": "#93000a", "on-tertiary-fixed-variant": "#474742",
-                        "on-secondary-fixed-variant": "#4f4537", "secondary-fixed": "#f0e0cc",
-                        "tertiary": "#5c5b56", "tertiary-fixed-dim": "#c9c6c0", "inverse-surface": "#34302c",
-                        "on-primary": "#ffffff", "error-container": "#ffdad6", "on-tertiary": "#ffffff",
-                        "surface-container": "#f5ece7", "surface-bright": "#fff8f5",
-                        "on-tertiary-container": "#fdfaf3", "on-secondary-container": "#6e6353",
-                        "primary": "#904521", "outline-variant": "#dac1b8", "secondary": "#675d4d",
-                        "on-tertiary-fixed": "#1c1c18", "surface-container-highest": "#e9e1dc",
-                        "outline": "#87736b", "tertiary-fixed": "#e5e2db", "on-surface": "#1e1b18"
-                    },
-                    "borderRadius": {"DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","full": "9999px"},
-                    "fontFamily": {"label-sm": ["Be Vietnam Pro"],"body-lg": ["Be Vietnam Pro"],"headline-lg": ["Be Vietnam Pro"],"label-md": ["Be Vietnam Pro"],"headline-xl": ["Be Vietnam Pro"],"headline-xl-mobile": ["Be Vietnam Pro"],"body-md": ["Be Vietnam Pro"],"body-sm": ["Be Vietnam Pro"],"headline-md": ["Be Vietnam Pro"],"headline-lg-mobile": ["Be Vietnam Pro"]},
-                    "fontSize": {
-                        "label-sm": ["12px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
-                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
-                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
-                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-                        "headline-xl-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
-                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
-                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
-                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
-                    },
-                    keyframes: { 'fade-in-up': { '0%': { opacity: '0', transform: 'translateY(20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } } },
-                    animation: {
-                        'fade-in-up': 'fade-in-up 0.5s ease-out forwards',
-                        'fade-in-up-delay-1': 'fade-in-up 0.5s ease-out 0.1s forwards',
-                        'fade-in-up-delay-2': 'fade-in-up 0.5s ease-out 0.2s forwards',
-                        'fade-in-up-delay-3': 'fade-in-up 0.5s ease-out 0.3s forwards',
-                    }
-                }
-            }
-        }
-    </script>
 <style>
         body { font-family: 'Be Vietnam Pro', sans-serif; background-color: #ffffff; }
         .soft-shadow { box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.05); }
@@ -274,7 +226,7 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
   </div>
 </div>
 
-<script src="/assets/js/app.js?v=2"></script>
+<script src="<?= htmlspecialchars(asset_url('/assets/js/app.js')) ?>"></script>
 <script>
     function switchTab(tab) {
         const loginTab = document.getElementById('tab-login');
@@ -296,11 +248,6 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
     // Nếu URL có ?tab=register thì mở sẵn tab đăng ký
     if (new URLSearchParams(window.location.search).get('tab') === 'register') {
         switchTab('register');
-    }
-
-    // Nếu đã đăng nhập rồi -> chuyển thẳng về trang chủ
-    if (Auth.isLoggedIn()) {
-        window.location.href = Auth.isAdmin() ? '/admin/dashboard.php' : '/products.php';
     }
 
     // ===================== VALIDATION TỪNG Ô (BLUR + INPUT + SUBMIT) =====================
@@ -476,9 +423,6 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
             }
             return;
         }
-
-        Auth.setToken(res.data.token);
-        Auth.setUser(res.data.user);
 
         showToast('Đăng nhập thành công!');
 
@@ -758,8 +702,6 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
             return;
         }
 
-        Auth.setToken(res.data.token);
-        Auth.setUser(res.data.user);
         showToast('Đăng nhập Google thành công!');
 
         setTimeout(() => {

@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../config/config.php'; requireAdminPage(); ?>
 <!DOCTYPE html>
 <html class="light" lang="vi">
 <head>
@@ -5,18 +6,9 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <title>Yêu cầu huỷ đơn | Paws &amp; Petals Admin</title>
 <?php include __DIR__ . '/../includes/partials/favicon.php'; ?>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="stylesheet" href="<?= htmlspecialchars(asset_url('/assets/css/tailwind.css')) ?>"/>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-<script id="tailwind-config">
-tailwind.config = { darkMode:"class", theme:{ extend:{
-    "colors":{
-        "primary":"#904521","background":"#fff8f5","surface":"#fff8f5",
-        "on-surface":"#1e1b18","on-surface-variant":"#54433c","surface-container":"#f5ece7",
-        "admin-blue":"#2563eb","admin-blue-dark":"#1d4ed8","error":"#ba1a1a"
-    }
-}}}
-</script>
 <style>
     body { font-family:'Be Vietnam Pro',sans-serif; background:#f9fafb; }
     .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
@@ -115,8 +107,8 @@ tailwind.config = { darkMode:"class", theme:{ extend:{
     </div>
 </div>
 
-<script src="/assets/js/app.js"></script>
-<script src="/assets/js/admin.js"></script>
+<script src="<?= htmlspecialchars(asset_url('/assets/js/app.js')) ?>"></script>
+<script src="<?= htmlspecialchars(asset_url('/assets/js/admin.js')) ?>"></script>
 <script>
 let currentRequestId = null;
 let currentTab = '';

@@ -57,7 +57,7 @@ class Order
 
         $totalAmount = 0;
         foreach ($cartItems as $item) {
-            $totalAmount += $item['price'] * $item['quantity'];
+            $totalAmount += (int)$item['price'] * (int)$item['quantity'];
         }
 
         try {
@@ -80,9 +80,11 @@ class Order
             );
 
             foreach ($cartItems as $item) {
-                $stmtOrderItem->execute([$orderId, $item['productId'], $item['quantity'], $item['price']]);
+                $qty = (int)$item['quantity'];
+                $unitPrice = (int)$item['price'];
+                $stmtOrderItem->execute([$orderId, $item['productId'], $qty, $unitPrice]);
 
-                $stmtDecreaseStock->execute([$item['quantity'], $item['productId'], $item['quantity']]);
+                $stmtDecreaseStock->execute([$qty, $item['productId'], $qty]);
                 if ($stmtDecreaseStock->rowCount() === 0) {
                     // Tồn kho bị thay đổi đúng lúc race condition -> rollback toàn bộ
                     throw new Exception("Sản phẩm \"{$item['name']}\" vừa hết hàng, vui lòng thử lại.");
@@ -119,8 +121,12 @@ class Order
         $orders = $stmt->fetchAll();
 
         foreach ($orders as &$order) {
-            $order['items'] = $this->getOrderItems($order['orderId']);
+            $order['orderId']     = (int)$order['orderId'];
+            $order['userId']      = (int)$order['userId'];
+            $order['totalAmount'] = (int)$order['totalAmount'];
+            $order['items']       = $this->getOrderItems((int)$order['orderId']);
         }
+        unset($order);
 
         return $orders;
     }
@@ -133,7 +139,10 @@ class Order
 
         if (!$order) return null;
 
-        $order['items'] = $this->getOrderItems($orderId);
+        $order['orderId']     = (int)$order['orderId'];
+        $order['userId']      = (int)$order['userId'];
+        $order['totalAmount'] = (int)$order['totalAmount'];
+        $order['items']       = $this->getOrderItems($orderId);
         return $order;
     }
 
@@ -146,6 +155,15 @@ class Order
              WHERE oi.orderId = ?"
         );
         $stmt->execute([$orderId]);
-        return $stmt->fetchAll();
+        $items = $stmt->fetchAll();
+        foreach ($items as &$it) {
+            $it['orderItemId']     = (int)$it['orderItemId'];
+            $it['orderId']         = (int)$it['orderId'];
+            $it['productId']       = (int)$it['productId'];
+            $it['quantity']        = (int)$it['quantity'];
+            $it['priceAtPurchase'] = (int)$it['priceAtPurchase'];
+        }
+        unset($it);
+        return $items;
     }
 }

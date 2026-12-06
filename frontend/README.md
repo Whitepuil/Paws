@@ -70,6 +70,22 @@ Sau khi khởi động:
 .\sync-db-local.ps1
 ```
 
+## 🎨 Build Tailwind CSS (không cần Node/npm)
+
+Dự án dùng **Tailwind Standalone CLI** (`tools/tailwindcss.exe`, không commit lên Git) để build sẵn `frontend/assets/css/tailwind.css`. Vì Docker image không tự build CSS, **mỗi khi thêm class Tailwind mới trong `.php` hoặc `.js`, hãy chạy lại lệnh build và commit file `frontend/assets/css/tailwind.css`**:
+
+```powershell
+# Tải CLI (chỉ cần 1 lần trên máy mới):
+New-Item -ItemType Directory -Path .\tools -Force | Out-Null
+Invoke-WebRequest -Uri "https://github.com/tailwindlabs/tailwindcss/releases/download/v3.4.17/tailwindcss-windows-x64.exe" -OutFile .\tools\tailwindcss.exe
+
+# Build production (minify):
+.\tools\tailwindcss.exe -c .\tailwind.config.js -i .\frontend\assets\css\input.css -o .\frontend\assets\css\tailwind.css --minify
+
+# Chế độ watch khi đang code:
+.\tools\tailwindcss.exe -c .\tailwind.config.js -i .\frontend\assets\css\input.css -o .\frontend\assets\css\tailwind.css --watch
+```
+
 ## 👤 Tài khoản mẫu trong `database/schema.sql`
 
 - **Admin**: `admin` / `admin123` (`admin@pawspetals.vn`)

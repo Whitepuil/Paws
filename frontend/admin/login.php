@@ -1,4 +1,11 @@
-<?php require_once __DIR__ . '/../config/config.php'; ?>
+<?php
+require_once __DIR__ . '/../config/config.php';
+$currentUser = getCurrentUser();
+if ($currentUser && ($currentUser['role'] ?? '') === 'admin') {
+    header('Location: /admin/dashboard.php');
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -6,7 +13,7 @@
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <title>Đăng nhập Admin | Paws &amp; Petals</title>
-<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="<?= htmlspecialchars(asset_url('/assets/css/tailwind.css')) ?>"/>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <style>
@@ -47,13 +54,8 @@
 </div>
 </div>
 
-<script src="/assets/js/app.js?v=2"></script>
+<script src="<?= htmlspecialchars(asset_url('/assets/js/app.js')) ?>"></script>
 <script>
-    // Nếu đã đăng nhập admin rồi thì chuyển thẳng vào dashboard
-    if (Auth.isLoggedIn() && Auth.isAdmin()) {
-        window.location.href = '/admin/dashboard.php';
-    }
-
     document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const btn = document.getElementById('admin-login-btn');
@@ -86,13 +88,16 @@
         }
 
         if (res.data.user.role !== 'admin') {
+            await fetch('/api/auth/logout', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'X-Requested-With': 'fetch' },
+            }).catch(() => {});
             errorEl.textContent = 'Tài khoản này không có quyền Admin.';
             errorEl.style.display = 'block';
             return;
         }
 
-        Auth.setToken(res.data.token);
-        Auth.setUser(res.data.user);
         window.location.href = '/admin/dashboard.php';
     });
 </script>

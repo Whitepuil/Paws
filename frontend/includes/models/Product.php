@@ -34,7 +34,14 @@ class Product
 
         $stmt = $this->db->prepare($sql);
         $stmt->execute($params);
-        return $stmt->fetchAll();
+        $rows = $stmt->fetchAll();
+        foreach ($rows as &$row) {
+            $row['productId']     = (int)$row['productId'];
+            $row['price']         = (int)$row['price'];
+            $row['stockQuantity'] = (int)$row['stockQuantity'];
+        }
+        unset($row);
+        return $rows;
     }
 
     /**
@@ -45,7 +52,11 @@ class Product
         $stmt = $this->db->prepare("SELECT * FROM Product WHERE productId = ?");
         $stmt->execute([$productId]);
         $row = $stmt->fetch();
-        return $row ?: null;
+        if (!$row) return null;
+        $row['productId']     = (int)$row['productId'];
+        $row['price']         = (int)$row['price'];
+        $row['stockQuantity'] = (int)$row['stockQuantity'];
+        return $row;
     }
 
     /**

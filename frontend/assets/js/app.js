@@ -1,62 +1,63 @@
 /**
  * app.js - Helper chung cho toàn bộ Frontend Paws & Petals
- * Quản lý JWT token (localStorage), gọi API, cập nhật giao diện theo trạng thái đăng nhập
+ * Xác thực bằng HttpOnly Cookie (server-side) + chống CSRF bằng header X-Requested-With: fetch.
+ * Không lưu hay đọc bất kỳ token nào trong localStorage.
  */
 
 const API_BASE = '/api';
 
 // ============================================================
-// AUTH - Quản lý JWT token trong localStorage
+// AUTH - Đọc trạng thái user từ server (window.__PAWS_USER__), không dùng localStorage
 // ============================================================
 const Auth = {
-    getToken() {
-        return localStorage.getItem('paws_token');
-    },
-    setToken(token) {
-        localStorage.setItem('paws_token', token);
-    },
     getUser() {
-        const raw = localStorage.getItem('paws_user');
-        return raw ? JSON.parse(raw) : null;
-    },
-    setUser(user) {
-        localStorage.setItem('paws_user', JSON.stringify(user));
+        return window.__PAWS_USER__ || null;
     },
     isLoggedIn() {
-        return !!this.getToken();
+        return !!this.getUser();
     },
     isAdmin() {
         const user = this.getUser();
-        return user && user.role === 'admin';
+        return !!(user && user.role === 'admin');
     },
-    logout() {
-        localStorage.removeItem('paws_token');
-        localStorage.removeItem('paws_user');
-        window.location.href = '/auth.php';
+    async logout(redirectTo = '/auth.php') {
+        try {
+            await fetch(`${API_BASE}/auth/logout`, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'X-Requested-With': 'fetch' },
+            });
+        } catch (e) {
+            // Bỏ qua lỗi mạng khi đăng xuất
+        }
+        window.__PAWS_USER__ = null;
+        window.location.href = redirectTo;
     },
 };
 
 // ============================================================
-// API REQUEST - Gọi API chung, tự đính kèm Bearer Token
-// Gửi token cả qua header VÀ query string (?token=) để đảm bảo
-// hoạt động trên mọi cấu hình Apache/PHP (một số server Windows
-// không tự forward header Authorization tới PHP).
+// API REQUEST - Gửi HttpOnly Cookie tự động (credentials: 'same-origin')
+// kèm header chống CSRF (X-Requested-With: fetch)
 // ============================================================
 async function apiRequest(endpoint, options = {}) {
-    const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
-    const token = Auth.getToken();
-    if (token) headers['Authorization'] = `Bearer ${token}`;
+    const headers = {
+        'Content-Type': 'application/json',
+        'X-Requested-With': 'fetch',
+        ...(options.headers || {}),
+    };
 
-    let url = `${API_BASE}${endpoint}`;
-    if (token) {
-        url += (url.includes('?') ? '&' : '?') + `token=${encodeURIComponent(token)}`;
-    }
-
-    const res = await fetch(url, { ...options, headers });
+    const url = `${API_BASE}${endpoint}`;
+    const res = await fetch(url, {
+        ...options,
+        credentials: 'same-origin',
+        headers,
+    });
     const data = await res.json().catch(() => ({ success: false, message: 'Lỗi phản hồi từ server.' }));
 
-    if (res.status === 401 && token && !endpoint.startsWith('/auth/')) {
-        Auth.logout();
+    if (res.status === 401 && Auth.isLoggedIn() && !endpoint.startsWith('/auth/')) {
+        const isAdminPath = window.location.pathname.startsWith('/admin/');
+        window.__PAWS_USER__ = null;
+        window.location.href = isAdminPath ? '/admin/login.php' : '/auth.php';
     }
 
     return { ok: res.ok, status: res.status, ...data };
@@ -131,7 +132,7 @@ async function refreshNavbar() {
 // FORMAT CURRENCY
 // ============================================================
 function formatCurrency(value) {
-    return new Intl.NumberFormat('vi-VN').format(Math.round(value)) + 'đ';
+    return new Intl.NumberFormat('vi-VN').format(Math.round(Number(value) || 0)) + 'đ';
 }
 
 // ============================================================

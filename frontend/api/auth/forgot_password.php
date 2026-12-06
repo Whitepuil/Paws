@@ -14,6 +14,19 @@ if ($username === '') {
     jsonError('Vui lòng nhập tên đăng nhập hoặc email.', 400);
 }
 
+// Rate-limit chống spam OTP (5 lần/15 phút theo identifier, 20 lần/15 phút theo IP)
+$limit = checkRateLimit($username, 'otp', 5, 20, 900);
+if ($limit['blocked']) {
+    header('Retry-After: ' . (int)$limit['retryAfter']);
+    jsonResponse([
+        'success' => false,
+        'message' => $limit['message'],
+        'data'    => ['retryAfter' => (int)$limit['retryAfter']],
+    ], 429);
+}
+
+recordRateLimitAttempt($username, 'otp');
+
 $userModel = new User();
 $result = $userModel->createPasswordResetOtpByUsername($username);
 

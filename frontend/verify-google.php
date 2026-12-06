@@ -5,6 +5,9 @@ require_once __DIR__ . '/includes/models/User.php';
 $token = trim($_GET['token'] ?? '');
 $userModel = new User();
 $result = $userModel->verifyGoogleToken($token);
+if (!empty($result['success']) && !empty($result['token'])) {
+    setAuthCookie($result['token']);
+}
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -13,7 +16,7 @@ $result = $userModel->verifyGoogleToken($token);
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Xác nhận tài khoản - Paws &amp; Petals</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="stylesheet" href="<?= htmlspecialchars(asset_url('/assets/css/tailwind.css')) ?>"/>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 </head>
 <body class="min-h-screen bg-[#faf6f2] flex items-center justify-center p-6 font-['Be_Vietnam_Pro',sans-serif]">
@@ -30,11 +33,9 @@ $result = $userModel->verifyGoogleToken($token);
     <a href="/auth.php" class="inline-block px-6 py-3 rounded-xl bg-[#8b4513] text-white text-sm font-semibold hover:opacity-90">Quay lại trang đăng nhập</a>
 <?php endif; ?>
 </div>
-<script src="/assets/js/app.js"></script>
+<script src="<?= htmlspecialchars(asset_url('/assets/js/app.js')) ?>"></script>
 <?php if ($result['success']): ?>
 <script>
-    Auth.setToken(<?= json_encode($result['token']) ?>);
-    Auth.setUser(<?= json_encode($result['user'], JSON_UNESCAPED_UNICODE) ?>);
     setTimeout(() => {
         window.location.href = '/products.php';
     }, 1000);

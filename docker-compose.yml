@@ -12,6 +12,7 @@ services:
       DB_NAME: paws_db
       DB_USER: root
       DB_PASS: "123456"
+      COOKIE_SECURE: "false"
     depends_on:
       db:
         condition: service_healthy

@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS Product (
     productId INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(150) NOT NULL,
     description TEXT,
-    price DOUBLE NOT NULL DEFAULT 0,
+    price DECIMAL(12,0) NOT NULL DEFAULT 0,
     stockQuantity INT NOT NULL DEFAULT 0,
     category VARCHAR(50),
     imageUrl VARCHAR(255),
@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS Product (
 CREATE TABLE IF NOT EXISTS Cart (
     cartId INT AUTO_INCREMENT PRIMARY KEY,
     userId INT NOT NULL UNIQUE,
-    totalPrice DOUBLE NOT NULL DEFAULT 0,
+    totalPrice DECIMAL(12,0) NOT NULL DEFAULT 0,
     FOREIGN KEY (userId) REFERENCES User(userId) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
@@ -51,7 +51,7 @@ CREATE TABLE IF NOT EXISTS CartItem (
     cartId INT NOT NULL,
     productId INT NOT NULL,
     quantity INT NOT NULL DEFAULT 1,
-    subTotal DOUBLE NOT NULL DEFAULT 0,
+    subTotal DECIMAL(12,0) NOT NULL DEFAULT 0,
     FOREIGN KEY (cartId) REFERENCES Cart(cartId) ON DELETE CASCADE,
     FOREIGN KEY (productId) REFERENCES Product(productId) ON DELETE CASCADE,
     UNIQUE KEY unique_cart_product (cartId, productId)
@@ -62,7 +62,7 @@ CREATE TABLE IF NOT EXISTS `Order` (
     orderId INT AUTO_INCREMENT PRIMARY KEY,
     userId INT NOT NULL,
     orderDate DATETIME DEFAULT CURRENT_TIMESTAMP,
-    totalAmount DOUBLE NOT NULL DEFAULT 0,
+    totalAmount DECIMAL(12,0) NOT NULL DEFAULT 0,
     status ENUM('Processing', 'Completed', 'Cancelled') NOT NULL DEFAULT 'Processing',
     cancelStatus ENUM('none', 'pending', 'approved', 'rejected') NOT NULL DEFAULT 'none',
     cancelNote TEXT NULL,
@@ -93,10 +93,22 @@ CREATE TABLE IF NOT EXISTS OrderItem (
     orderId INT NOT NULL,
     productId INT NOT NULL,
     quantity INT NOT NULL,
-    priceAtPurchase DOUBLE NOT NULL,
+    priceAtPurchase DECIMAL(12,0) NOT NULL,
     FOREIGN KEY (orderId) REFERENCES `Order`(orderId) ON DELETE CASCADE,
     FOREIGN KEY (productId) REFERENCES Product(productId)
 ) ENGINE=InnoDB;
+
+-- Bảng login_attempts (rate-limit đăng nhập & gửi OTP)
+CREATE TABLE IF NOT EXISTS login_attempts (
+    id         BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    ip         VARCHAR(45)  NOT NULL,
+    identifier VARCHAR(150) NOT NULL,
+    action     VARCHAR(20)  NOT NULL DEFAULT 'login',
+    created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_login_attempts_action_identifier_time (action, identifier, created_at),
+    INDEX idx_login_attempts_action_ip_time (action, ip, created_at),
+    INDEX idx_login_attempts_created_at (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ============================================
 -- Dữ liệu mẫu

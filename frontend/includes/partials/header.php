@@ -5,12 +5,15 @@
  */
 
 $currentPage = basename($_SERVER['PHP_SELF'] ?? '');
-$isShop    = in_array($currentPage, ['products.php', 'product-detail.php', 'index.php']);
-$isOrders  = in_array($currentPage, ['orders.php', 'order-success.php']);
+$isShop      = in_array($currentPage, ['products.php', 'product-detail.php', 'index.php']);
+$isOrders    = in_array($currentPage, ['orders.php', 'order-success.php']);
+$currentUser = function_exists('getCurrentUser') ? getCurrentUser() : null;
+$displayName = $currentUser ? ($currentUser['fullName'] ?: $currentUser['username']) : 'Người dùng';
 
 $navActiveClass   = 'text-primary font-semibold relative py-1 after:content-[""] after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-primary text-sm';
 $navInactiveClass = 'text-on-surface-variant hover:text-primary font-medium py-1 transition-colors duration-200 text-sm';
 ?>
+<script>window.__PAWS_USER__ = <?= json_encode($currentUser, JSON_UNESCAPED_UNICODE) ?>;</script>
 <header class="sticky top-0 w-full z-40 bg-background/90 backdrop-blur-md border-b border-outline-variant/25">
 <div class="max-w-7xl mx-auto px-4 md:px-10 h-[72px] flex items-center justify-between gap-4 md:gap-6">
     <!-- Left: Logo + Nav -->
@@ -40,15 +43,15 @@ $navInactiveClass = 'text-on-surface-variant hover:text-primary font-medium py-1
 
     <!-- Right: Actions -->
     <div class="flex items-center gap-2 md:gap-3 shrink-0">
-        <!-- Auth Desktop -->
-        <a class="js-guest-only hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-primary/30 text-primary hover:bg-primary hover:text-on-primary transition-all text-sm font-medium" href="/auth.php">
+        <!-- Auth Desktop (render trực tiếp từ HttpOnly Cookie) -->
+        <a class="js-guest-only <?= $currentUser ? 'hidden' : 'hidden md:inline-flex' ?> items-center gap-1.5 px-4 py-2 rounded-full border border-primary/30 text-primary hover:bg-primary hover:text-on-primary transition-all text-sm font-medium" href="/auth.php">
             <span class="material-symbols-outlined text-[18px]">account_circle</span>
             <span>Đăng nhập</span>
         </a>
-        <div class="js-user-only hidden md:flex items-center gap-1.5">
+        <div class="js-user-only <?= $currentUser ? 'hidden md:flex' : 'hidden' ?> items-center gap-1.5">
             <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container text-on-surface text-sm font-medium">
                 <span class="material-symbols-outlined text-primary text-[18px]">account_circle</span>
-                <span class="js-username max-w-[120px] truncate">Người dùng</span>
+                <span class="js-username max-w-[120px] truncate"><?= htmlspecialchars($displayName) ?></span>
             </span>
             <button type="button" onclick="Auth.logout()" title="Đăng xuất" class="p-2 rounded-full text-on-surface-variant hover:text-error hover:bg-error/10 transition-colors">
                 <span class="material-symbols-outlined text-[20px]">logout</span>
@@ -89,14 +92,14 @@ $navInactiveClass = 'text-on-surface-variant hover:text-primary font-medium py-1
         </a>
     </nav>
     <div class="pt-3 border-t border-outline-variant/25">
-        <a href="/auth.php" class="js-guest-only flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-primary text-on-primary font-semibold text-sm shadow-sm">
+        <a href="/auth.php" class="js-guest-only <?= $currentUser ? 'hidden' : 'flex' ?> items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-primary text-on-primary font-semibold text-sm shadow-sm">
             <span class="material-symbols-outlined text-[18px]">login</span>
             <span>Đăng nhập / Đăng ký</span>
         </a>
-        <div class="js-user-only hidden flex items-center justify-between gap-3 px-2">
+        <div class="js-user-only <?= $currentUser ? 'flex' : 'hidden' ?> items-center justify-between gap-3 px-2">
             <div class="flex items-center gap-2 min-w-0">
                 <span class="material-symbols-outlined text-primary text-[20px]">account_circle</span>
-                <span class="js-username text-sm font-medium text-on-surface truncate">Người dùng</span>
+                <span class="js-username text-sm font-medium text-on-surface truncate"><?= htmlspecialchars($displayName) ?></span>
             </div>
             <button type="button" onclick="Auth.logout()" class="px-3.5 py-1.5 rounded-lg border border-error/30 text-error text-xs font-semibold hover:bg-error hover:text-white transition-colors">
                 Đăng xuất

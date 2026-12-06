@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../config/config.php'; requireAdminPage(); ?>
 <!DOCTYPE html>
 <html class="light" lang="vi">
 <head>
@@ -5,33 +6,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Quản lý Sản phẩm | Paws &amp; Petals Admin</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="stylesheet" href="<?= htmlspecialchars(asset_url('/assets/css/tailwind.css')) ?>"/>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-      tailwind.config = { darkMode: "class", theme: { extend: {
-            "colors": {
-                "surface-variant": "#e9e1dc","on-error-container": "#93000a","on-error": "#ffffff",
-                "on-tertiary-container": "#fdfaf3","surface-container-highest": "#e9e1dc","secondary-fixed-dim": "#d3c4b1",
-                "primary-fixed": "#ffdbcd","outline": "#87736b","tertiary-fixed-dim": "#c9c6c0","tertiary": "#5c5b56",
-                "on-tertiary-fixed-variant": "#474742","on-primary": "#ffffff","inverse-on-surface": "#f8efea",
-                "background": "#fff8f5","primary-fixed-dim": "#ffb596","on-surface": "#1e1b18",
-                "on-primary-fixed-variant": "#77320f","on-surface-variant": "#54433c","surface-container-lowest": "#ffffff",
-                "on-tertiary": "#ffffff","inverse-surface": "#34302c","surface-container": "#f5ece7",
-                "surface-container-low": "#fbf2ed","secondary": "#675d4d","primary": "#904521",
-                "on-secondary-fixed": "#221a0e","on-background": "#1e1b18","secondary-container": "#f0e0cc",
-                "secondary-fixed": "#f0e0cc","surface-bright": "#fff8f5","on-secondary-container": "#6e6353",
-                "primary-container": "#af5d37","surface-dim": "#e1d8d4","surface-tint": "#954925",
-                "tertiary-fixed": "#e5e2db","error": "#ba1a1a","on-primary-fixed": "#360f00",
-                "on-primary-container": "#fff9f8","on-secondary": "#ffffff","outline-variant": "#dac1b8",
-                "inverse-primary": "#ffb596","surface-container-high": "#efe6e2","error-container": "#ffdad6",
-                "surface": "#fff8f5","on-secondary-fixed-variant": "#4f4537","on-tertiary-fixed": "#1c1c18",
-                "tertiary-container": "#74736e","admin-blue": "#2563eb","admin-blue-dark": "#1d4ed8"
-            },
-            "borderRadius": {"DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","2xl": "1rem","full": "9999px"},
-            "spacing": {"gutter": "24px","container-max": "1280px","unit": "8px","margin-mobile": "16px","margin-desktop": "40px"}
-      }}}
-    </script>
 <style>
         body { font-family: 'Be Vietnam Pro', sans-serif; }
         .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
@@ -174,8 +151,8 @@
 </div>
 </div>
 
-<script src="/assets/js/app.js"></script>
-<script src="/assets/js/admin.js"></script>
+<script src="<?= htmlspecialchars(asset_url('/assets/js/app.js')) ?>"></script>
+<script src="<?= htmlspecialchars(asset_url('/assets/js/admin.js')) ?>"></script>
 <script>
     let allProducts = [];
     let pendingDeleteId = null;
@@ -229,10 +206,10 @@
         const formData = new FormData();
         formData.append('image', file);
 
-        const token = Auth.getToken();
         const res = await fetch('/api/admin/upload-image', {
             method: 'POST',
-            headers: { 'Authorization': `Bearer ${token}` },
+            credentials: 'same-origin',
+            headers: { 'X-Requested-With': 'fetch' },
             body: formData,
         });
         const data = await res.json();

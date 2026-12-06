@@ -1,4 +1,4 @@
-<?php require_once __DIR__ . '/config/config.php'; ?>
+<?php require_once __DIR__ . '/config/config.php'; requireAuthPage(); ?>
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -6,30 +6,8 @@
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <title>Thanh toán an toàn | Paws &amp; Petals</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="stylesheet" href="<?= htmlspecialchars(asset_url('/assets/css/tailwind.css')) ?>"/>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<script id="tailwind-config">
-        tailwind.config = { darkMode: "class", theme: { extend: {
-            "colors": {
-                "surface-container": "#f5ece7","on-secondary-fixed": "#221a0e","primary": "#904521",
-                "on-error-container": "#93000a","secondary": "#675d4d","surface-dim": "#e1d8d4",
-                "on-primary-fixed": "#360f00","on-primary-fixed-variant": "#77320f","primary-container": "#af5d37",
-                "outline-variant": "#dac1b8","tertiary-fixed": "#e5e2db","on-surface-variant": "#54433c",
-                "surface-container-lowest": "#ffffff","secondary-fixed": "#f0e0cc","on-tertiary-container": "#fdfaf3",
-                "on-secondary-container": "#6e6353","primary-fixed-dim": "#ffb596","inverse-primary": "#ffb596",
-                "tertiary-container": "#74736e","inverse-on-surface": "#f8efea","on-secondary-fixed-variant": "#4f4537",
-                "outline": "#87736b","tertiary-fixed-dim": "#c9c6c0","on-primary": "#ffffff","primary-fixed": "#ffdbcd",
-                "on-primary-container": "#fff9f8","surface": "#fff8f5","on-tertiary-fixed": "#1c1c18",
-                "background": "#fff8f5","surface-container-high": "#efe6e2","on-tertiary-fixed-variant": "#474742",
-                "on-tertiary": "#ffffff","surface-container-low": "#fbf2ed","on-secondary": "#ffffff",
-                "surface-variant": "#e9e1dc","surface-bright": "#fff8f5","on-surface": "#1e1b18","on-error": "#ffffff",
-                "surface-tint": "#954925","secondary-fixed-dim": "#d3c4b1","error-container": "#ffdad6",
-                "surface-container-highest": "#e9e1dc","error": "#ba1a1a","tertiary": "#5c5b56",
-                "secondary-container": "#f0e0cc","on-background": "#1e1b18","inverse-surface": "#34302c"
-            },
-            "borderRadius": {"DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","2xl": "1rem","full": "9999px"}
-        }}}
-    </script>
 <style>
         body { font-family: 'Be Vietnam Pro', sans-serif; }
         .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
@@ -188,7 +166,7 @@
 
 <?php include __DIR__ . '/includes/partials/footer.php'; ?>
 
-<script src="/assets/js/app.js"></script>
+<script src="<?= htmlspecialchars(asset_url('/assets/js/app.js')) ?>"></script>
 <script>
 if (!Auth.isLoggedIn()) {
     window.location.href = '/auth.php';

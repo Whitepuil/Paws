@@ -29,24 +29,3 @@ function getJsonInput(): array
     $input = json_decode(file_get_contents('php://input'), true);
     return is_array($input) ? $input : [];
 }
-
-function getBearerToken(): ?string
-{
-    $headers = function_exists('getallheaders') ? getallheaders() : [];
-
-    $authHeader = $headers['Authorization']
-        ?? $headers['authorization']
-        ?? $_SERVER['HTTP_AUTHORIZATION']
-        ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION']
-        ?? null;
-
-    if ($authHeader && preg_match('/Bearer\s+(\S+)/', $authHeader, $matches)) {
-        return $matches[1];
-    }
-
-    if (!empty($_GET['token'])) {
-        return $_GET['token'];
-    }
-
-    return null;
-}

@@ -4,7 +4,9 @@
  * Biến: $activeMenu = 'dashboard' | 'products' | 'customers' | 'orders' | 'cancel'
  */
 $activeMenu = $activeMenu ?? '';
+$currentAdminUser = function_exists('getCurrentUser') ? getCurrentUser() : null;
 ?>
+<script>window.__PAWS_USER__ = <?= json_encode($currentAdminUser, JSON_UNESCAPED_UNICODE) ?>;</script>
 <aside class="w-64 h-screen sticky top-0 bg-gray-900 text-white flex flex-col p-6 z-50">
 <div class="mb-10 flex items-center gap-3">
 <span class="material-symbols-outlined text-blue-400 text-3xl" style="font-variation-settings: 'FILL' 1;">pets</span>

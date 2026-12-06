@@ -160,7 +160,7 @@ class Cart
     {
         $stmt = $this->db->prepare("SELECT COALESCE(SUM(subTotal), 0) as total FROM CartItem WHERE cartId = ?");
         $stmt->execute([$cartId]);
-        $total = $stmt->fetch()['total'];
+        $total = (int)$stmt->fetch()['total'];
 
         $stmt = $this->db->prepare("UPDATE Cart SET totalPrice = ? WHERE cartId = ?");
         $stmt->execute([$total, $cartId]);
@@ -183,10 +183,19 @@ class Cart
         );
         $stmt->execute([$cart['cartId']]);
         $items = $stmt->fetchAll();
+        foreach ($items as &$item) {
+            $item['cartItemId']    = (int)$item['cartItemId'];
+            $item['productId']     = (int)$item['productId'];
+            $item['quantity']      = (int)$item['quantity'];
+            $item['subTotal']      = (int)$item['subTotal'];
+            $item['price']         = (int)$item['price'];
+            $item['stockQuantity'] = (int)$item['stockQuantity'];
+        }
+        unset($item);
 
         return [
-            'cartId' => $cart['cartId'],
-            'totalPrice' => (float)$cart['totalPrice'],
+            'cartId' => (int)$cart['cartId'],
+            'totalPrice' => (int)$cart['totalPrice'],
             'items' => $items,
             'itemCount' => count($items),
         ];

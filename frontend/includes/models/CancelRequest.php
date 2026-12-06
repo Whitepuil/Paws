@@ -192,7 +192,15 @@ class CancelRequest
 
         $stmt = $this->db->prepare($sql);
         $stmt->execute($params);
-        return $stmt->fetchAll();
+        $rows = $stmt->fetchAll();
+        foreach ($rows as &$row) {
+            $row['requestId']   = (int)$row['requestId'];
+            $row['orderId']     = (int)$row['orderId'];
+            $row['userId']      = (int)$row['userId'];
+            $row['totalAmount'] = (int)$row['totalAmount'];
+        }
+        unset($row);
+        return $rows;
     }
 
     /**

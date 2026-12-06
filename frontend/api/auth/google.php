@@ -118,8 +118,9 @@ HTML;
     ], 'Đã gửi email xác nhận. Vui lòng kiểm tra hộp thư để hoàn tất đăng ký.');
 }
 
+setAuthCookie($result['token']);
+
 jsonSuccess([
     'status' => 'logged_in',
-    'token' => $result['token'],
     'user' => $result['user'],
 ], 'Đăng nhập Google thành công.');

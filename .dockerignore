@@ -10,4 +10,7 @@ Dockerfile
 netlify.toml
 netlify-public
 sync-db-local.ps1
+tools
+tailwind.config.js
+frontend/assets/css/input.css
 frontend/php_errors.log

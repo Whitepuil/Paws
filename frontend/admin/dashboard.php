@@ -1,10 +1,11 @@
 <?php
 require_once __DIR__ . '/../config/config.php';
+requireAdminPage();
 
 $db = getDbConnection();
 
 // Thống kê thực từ DB
-$totalRevenue    = $db->query("SELECT COALESCE(SUM(totalAmount),0) as v FROM `Order` WHERE status != 'Cancelled'")->fetch()['v'];
+$totalRevenue    = (int)$db->query("SELECT COALESCE(SUM(totalAmount),0) as v FROM `Order` WHERE status != 'Cancelled'")->fetch()['v'];
 $totalCustomers  = $db->query("SELECT COUNT(*) as v FROM User WHERE role = 'user'")->fetch()['v'];
 $totalOrders     = $db->query("SELECT COUNT(*) as v FROM `Order`")->fetch()['v'];
 $processingOrders= $db->query("SELECT COUNT(*) as v FROM `Order` WHERE status = 'Processing'")->fetch()['v'];
@@ -35,20 +36,9 @@ function statusBadgeHtml($status) {
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <title>Tổng quan | Paws &amp; Petals Admin</title>
 <?php include __DIR__ . '/../includes/partials/favicon.php'; ?>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="stylesheet" href="<?= htmlspecialchars(asset_url('/assets/css/tailwind.css')) ?>"/>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-<script id="tailwind-config">
-tailwind.config = { darkMode:"class", theme:{ extend:{
-    "colors":{
-        "primary":"#904521","primary-container":"#af5d37","background":"#fff8f5","surface":"#fff8f5",
-        "on-surface":"#1e1b18","surface-container":"#f5ece7","outline-variant":"#dac1b8",
-        "admin-blue":"#2563eb","admin-blue-dark":"#1d4ed8"
-    },
-    "borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","2xl":"1rem","full":"9999px"},
-    "spacing":{"margin-desktop":"40px","gutter":"24px","container-max":"1280px"}
-}}}
-</script>
 <style>
     body { font-family:'Be Vietnam Pro',sans-serif; background-color:#f9fafb; }
     .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; vertical-align:middle; }
@@ -260,8 +250,8 @@ tailwind.config = { darkMode:"class", theme:{ extend:{
     </div>
 </div>
 
-<script src="/assets/js/app.js"></script>
-<script src="/assets/js/admin.js?v=20261203"></script>
+<script src="<?= htmlspecialchars(asset_url('/assets/js/app.js')) ?>"></script>
+<script src="<?= htmlspecialchars(asset_url('/assets/js/admin.js')) ?>"></script>
 <script>
 let modalAllOrders = [];
 let modalCurrentStatus = '';

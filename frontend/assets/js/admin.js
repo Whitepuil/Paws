@@ -1,15 +1,7 @@
 /**
  * admin.js - Helper riêng cho trang Admin
- * Bảo vệ route: nếu chưa đăng nhập hoặc không phải admin -> redirect về /admin/login.php
+ * Quyền admin đã được bảo vệ ở phía server (requireAdminPage() bằng HttpOnly Cookie).
  */
-
-function guardAdminPage() {
-    if (!Auth.isLoggedIn() || !Auth.isAdmin()) {
-        window.location.href = '/admin/login.php';
-        return false;
-    }
-    return true;
-}
 
 function setupAdminNavbar() {
     const user = Auth.getUser();
@@ -19,16 +11,13 @@ function setupAdminNavbar() {
     document.querySelectorAll('.js-admin-logout').forEach(el => {
         el.addEventListener('click', (e) => {
             e.preventDefault();
-            Auth.logout();
-            window.location.href = '/admin/login.php';
+            Auth.logout('/admin/login.php');
         });
     });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    if (guardAdminPage()) {
-        setupAdminNavbar();
-    }
+    setupAdminNavbar();
 });
 
 /**

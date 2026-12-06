@@ -396,8 +396,17 @@ class User
              WHERE oi.orderId = ?"
         );
         foreach ($orders as &$order) {
+            $order['orderId']     = (int)$order['orderId'];
+            $order['totalAmount'] = (int)$order['totalAmount'];
             $stmtItems->execute([$order['orderId']]);
-            $order['items'] = $stmtItems->fetchAll();
+            $orderItems = $stmtItems->fetchAll();
+            foreach ($orderItems as &$oi) {
+                $oi['productId']       = (int)$oi['productId'];
+                $oi['quantity']        = (int)$oi['quantity'];
+                $oi['priceAtPurchase'] = (int)$oi['priceAtPurchase'];
+            }
+            unset($oi);
+            $order['items'] = $orderItems;
         }
         unset($order);
 
@@ -414,12 +423,12 @@ class User
             'user'  => $user,
             'stats' => [
                 'totalOrders'      => (int)$stats['totalOrders'],
-                'totalSpent'       => (float)$stats['totalSpent'],
+                'totalSpent'       => (int)$stats['totalSpent'],
                 'cancelledOrders'  => (int)$stats['cancelledOrders'],
                 'completedOrders'  => (int)$stats['completedOrders'],
                 'processingOrders' => (int)$stats['processingOrders'],
                 'currentCartItems' => $cart ? (int)$cart['itemCount'] : 0,
-                'currentCartValue' => $cart ? (float)$cart['totalPrice'] : 0,
+                'currentCartValue' => $cart ? (int)$cart['totalPrice'] : 0,
             ],
             'orders' => $orders,
         ];

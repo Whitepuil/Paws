@@ -15,8 +15,11 @@ if (!$product) {
     jsonError('Sản phẩm không tồn tại.', 404);
 }
 
-if (isset($input['price']) && (!is_numeric($input['price']) || $input['price'] < 0)) {
-    jsonError('Giá sản phẩm không hợp lệ.', 400);
+if (isset($input['price'])) {
+    if (!is_numeric($input['price']) || $input['price'] < 0) {
+        jsonError('Giá sản phẩm không hợp lệ.', 400);
+    }
+    $input['price'] = (int)round((float)$input['price']);
 }
 
 if (isset($input['stockQuantity']) && (!is_numeric($input['stockQuantity']) || $input['stockQuantity'] < 0)) {

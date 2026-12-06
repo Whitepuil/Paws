@@ -6,27 +6,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Chính sách bảo mật | Paws &amp; Petals</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="stylesheet" href="<?= htmlspecialchars(asset_url('/assets/css/tailwind.css')) ?>"/>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-    tailwind.config = {
-        darkMode: "class",
-        theme: {
-            extend: {
-                "colors": {
-                    "surface-container-low": "#fbf2ed", "on-tertiary-fixed-variant": "#474742", "surface-container-lowest": "#ffffff",
-                    "on-surface-variant": "#54433c", "surface-container-high": "#efe6e2", "on-error-container": "#93000a",
-                    "surface-variant": "#e9e1dc", "background": "#fff8f5", "surface-container": "#f5ece7",
-                    "outline-variant": "#dac1b8", "on-background": "#1e1b18", "secondary": "#675d4d",
-                    "error": "#ba1a1a", "on-error": "#ffffff", "primary": "#904521", "primary-container": "#af5d37",
-                    "on-primary": "#ffffff", "on-surface": "#1e1b18", "surface": "#fff8f5", "outline": "#87736b"
-                },
-                "spacing": {"margin-mobile": "16px", "container-max": "1280px", "margin-desktop": "40px", "gutter": "24px"}
-            }
-        }
-    }
-</script>
 <style>body { font-family: 'Be Vietnam Pro', sans-serif; }</style>
 </head>
 <body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col">
@@ -84,6 +66,6 @@
 
 <?php include __DIR__ . '/includes/partials/footer.php'; ?>
 
-<script src="/assets/js/app.js"></script>
+<script src="<?= htmlspecialchars(asset_url('/assets/js/app.js')) ?>"></script>
 </body>
 </html>

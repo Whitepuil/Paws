@@ -10,14 +10,13 @@ require_once __DIR__ . '/../includes/models/Product.php';
 require_once __DIR__ . '/../includes/models/Cart.php';
 require_once __DIR__ . '/../includes/models/Order.php';
 
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, Authorization');
-
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    http_response_code(200);
+    http_response_code(204);
     exit;
 }
+
+// Chống CSRF cho mọi request thay đổi dữ liệu (POST/PUT/PATCH/DELETE)
+verifyCsrfHeader();
 
 // Lấy path sau /api/
 $requestUri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
@@ -38,6 +37,11 @@ try {
     // POST /api/auth/login
     if ($resource === 'auth' && ($segments[1] ?? '') === 'login' && $method === 'POST') {
         require __DIR__ . '/auth/login.php';
+        exit;
+    }
+    // POST /api/auth/logout
+    if ($resource === 'auth' && ($segments[1] ?? '') === 'logout' && $method === 'POST') {
+        require __DIR__ . '/auth/logout.php';
         exit;
     }
     // POST /api/auth/google

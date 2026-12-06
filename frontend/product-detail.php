@@ -23,43 +23,9 @@ function priceVnd($value) {
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <title><?= htmlspecialchars($product['name']) ?> - Paws &amp; Petals</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="stylesheet" href="<?= htmlspecialchars(asset_url('/assets/css/tailwind.css')) ?>"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<script id="tailwind-config">
-        tailwind.config = { darkMode: "class", theme: { extend: {
-            "colors": {
-                "on-tertiary-fixed-variant": "#474742","on-error-container": "#93000a","outline": "#87736b",
-                "tertiary-container": "#74736e","primary": "#904521","tertiary-fixed": "#e5e2db","on-error": "#ffffff",
-                "secondary-fixed-dim": "#d3c4b1","secondary-fixed": "#f0e0cc","error": "#ba1a1a","primary-container": "#af5d37",
-                "on-primary-fixed-variant": "#77320f","surface-container-low": "#fbf2ed","outline-variant": "#dac1b8",
-                "background": "#fff8f5","surface-container-highest": "#e9e1dc","on-tertiary": "#ffffff","tertiary": "#5c5b56",
-                "on-tertiary-container": "#fdfaf3","on-secondary": "#ffffff","on-primary-container": "#fff9f8",
-                "inverse-primary": "#ffb596","on-surface": "#1e1b18","surface-container": "#f5ece7","on-primary-fixed": "#360f00",
-                "on-secondary-fixed": "#221a0e","on-background": "#1e1b18","surface-tint": "#954925",
-                "surface-container-high": "#efe6e2","on-tertiary-fixed": "#1c1c18","surface-dim": "#e1d8d4",
-                "secondary-container": "#f0e0cc","surface-bright": "#fff8f5","on-surface-variant": "#54433c",
-                "tertiary-fixed-dim": "#c9c6c0","error-container": "#ffdad6","surface-container-lowest": "#ffffff",
-                "secondary": "#675d4d","surface-variant": "#e9e1dc","surface": "#fff8f5","on-primary": "#ffffff",
-                "inverse-surface": "#34302c","primary-fixed": "#ffdbcd","on-secondary-fixed-variant": "#4f4537",
-                "on-secondary-container": "#6e6353","inverse-on-surface": "#f8efea","primary-fixed-dim": "#ffb596"
-            },
-            "borderRadius": {"DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","full": "9999px"},
-            "fontFamily": {"headline-lg": ["Be Vietnam Pro"],"body-lg": ["Be Vietnam Pro"],"label-md": ["Be Vietnam Pro"],"body-md": ["Be Vietnam Pro"],"headline-xl-mobile": ["Be Vietnam Pro"],"headline-xl": ["Be Vietnam Pro"],"headline-lg-mobile": ["Be Vietnam Pro"],"label-sm": ["Be Vietnam Pro"],"headline-md": ["Be Vietnam Pro"],"body-sm": ["Be Vietnam Pro"]},
-            "fontSize": {
-                "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-                "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
-                "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
-                "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
-                "headline-xl-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-                "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-                "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-                "label-sm": ["12px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
-                "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
-                "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
-            }
-        }}}
-    </script>
 <style>body { font-family: 'Be Vietnam Pro', sans-serif; }</style>
 </head>
 <body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
@@ -131,7 +97,7 @@ function priceVnd($value) {
 
 <?php include __DIR__ . '/includes/partials/footer.php'; ?>
 
-<script src="/assets/js/app.js"></script>
+<script src="<?= htmlspecialchars(asset_url('/assets/js/app.js')) ?>"></script>
 <script>
     let qty = 1;
     const maxStock = <?= (int)$product['stockQuantity'] ?>;

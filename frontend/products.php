@@ -17,7 +17,7 @@ foreach ($products as $item) {
 sort($categories);
 
 function priceVnd($value) {
-    return number_format($value, 0, ',', '.') . 'đ';
+    return number_format((int)$value, 0, ',', '.') . 'đ';
 }
 ?>
 <!DOCTYPE html>
@@ -27,39 +27,9 @@ function priceVnd($value) {
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <title>Paws &amp; Petals - Cửa hàng sản phẩm thú cưng</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="stylesheet" href="<?= htmlspecialchars(asset_url('/assets/css/tailwind.css')) ?>"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
-<script id="tailwind-config">
-    tailwind.config = {
-        darkMode: "class",
-        theme: { extend: {
-            "colors": {
-                "surface-container-low": "#fbf2ed","on-tertiary-fixed-variant": "#474742","surface-container-lowest": "#ffffff",
-                "on-surface-variant": "#54433c","surface-container-high": "#efe6e2","on-error-container": "#93000a",
-                "on-primary-fixed-variant": "#77320f","surface-variant": "#e9e1dc","secondary-container": "#f0e0cc",
-                "secondary-fixed-dim": "#d3c4b1","background": "#fff8f5","surface-container": "#f5ece7",
-                "secondary-fixed": "#f0e0cc","outline-variant": "#dac1b8","on-background": "#1e1b18",
-                "surface-dim": "#e1d8d4","secondary": "#675d4d","error": "#ba1a1a","tertiary": "#5c5b56",
-                "on-tertiary": "#ffffff","on-secondary": "#ffffff","inverse-primary": "#ffb596",
-                "on-secondary-fixed-variant": "#4f4537","primary-fixed-dim": "#ffb596","primary-container": "#af5d37",
-                "primary-fixed": "#ffdbcd","on-secondary-fixed": "#221a0e","tertiary-container": "#74736e",
-                "inverse-on-surface": "#f8efea","inverse-surface": "#34302c","on-tertiary-container": "#fdfaf3",
-                "surface-tint": "#954925","on-surface": "#1e1b18","tertiary-fixed": "#e5e2db",
-                "on-primary-fixed": "#360f00","surface": "#fff8f5","surface-bright": "#fff8f5","outline": "#87736b",
-                "on-secondary-container": "#6e6353","on-error": "#ffffff","on-tertiary-fixed": "#1c1c18",
-                "on-primary": "#ffffff","surface-container-highest": "#e9e1dc","tertiary-fixed-dim": "#c9c6c0",
-                "primary": "#904521","on-primary-container": "#fff9f8","error-container": "#ffdad6"
-            },
-            "borderRadius": {"DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","2xl": "1rem","full": "9999px"},
-            "spacing": {"margin-mobile": "16px","container-max": "1280px","unit": "8px","margin-desktop": "40px","gutter": "24px"},
-            "fontFamily": {
-                "display": ["Playfair Display", "Georgia", "serif"],
-                "sans": ["Be Vietnam Pro", "sans-serif"]
-            }
-        }}
-    }
-</script>
 <style>
     body { font-family: 'Be Vietnam Pro', sans-serif; }
     .font-serif-title { font-family: 'Playfair Display', Georgia, serif; }
@@ -209,7 +179,7 @@ function priceVnd($value) {
             <article
                 class="product-card group bg-surface-container-lowest rounded-2xl shadow-[0_2px_10px_rgba(84,67,60,0.05)] overflow-hidden hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 flex flex-col border border-outline-variant/30"
                 data-category="<?= htmlspecialchars(trim($p['category'] ?? '')) ?>"
-                data-price="<?= (float)$p['price'] ?>"
+                data-price="<?= (int)$p['price'] ?>"
                 data-name="<?= htmlspecialchars(mb_strtolower($p['name'], 'UTF-8')) ?>"
                 data-order="<?= $index ?>"
             >
@@ -290,7 +260,7 @@ function priceVnd($value) {
 
 <?php include __DIR__ . '/includes/partials/footer.php'; ?>
 
-<script src="/assets/js/app.js?v=3"></script>
+<script src="<?= htmlspecialchars(asset_url('/assets/js/app.js')) ?>"></script>
 <script>
     // Lọc danh mục & Sắp xếp giá tức thì (không reload trang)
     (function setupCatalogControls() {
