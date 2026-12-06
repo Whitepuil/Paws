@@ -13,9 +13,24 @@ ini_set('error_log', __DIR__ . '/../php_errors.log');
 date_default_timezone_set('Asia/Ho_Chi_Minh');
 
 define('APP_NAME', 'Paws & Petals');
+define('APP_ENV', strtolower(trim((string)(getenv('APP_ENV') ?: 'local'))));
 define('AUTH_COOKIE_NAME', 'paws_auth');
 define('COOKIE_SECURE', getenv('COOKIE_SECURE') ?: 'auto'); // 'true' | 'false' | 'auto'
-define('JWT_SECRET', getenv('JWT_SECRET') ?: 'paws_super_secret_key_2026_change_me');
+
+$envJwtSecret = trim((string)(getenv('JWT_SECRET') ?: ''));
+if (APP_ENV === 'production') {
+    if ($envJwtSecret === '' || strlen($envJwtSecret) < 32) {
+        http_response_code(500);
+        header('Content-Type: application/json; charset=utf-8');
+        die(json_encode([
+            'success' => false,
+            'message' => 'Lỗi cấu hình server: JWT_SECRET chưa được đặt hoặc ngắn hơn 32 ký tự ở môi trường production.',
+        ], JSON_UNESCAPED_UNICODE));
+    }
+    define('JWT_SECRET', $envJwtSecret);
+} else {
+    define('JWT_SECRET', $envJwtSecret !== '' ? $envJwtSecret : 'paws_super_secret_key_2026_change_me');
+}
 define('JWT_EXPIRE', 60 * 60 * 24);
 define('GOOGLE_CLIENT_ID', getenv('GOOGLE_CLIENT_ID') ?: '765710440163-qj78hj4jtlkfq30j6si88i7psblsv9sa.apps.googleusercontent.com');
 define('APP_URL', rtrim(getenv('APP_URL') ?: 'https://khuaai.netlify.app', '/'));
