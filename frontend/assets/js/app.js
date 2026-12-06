@@ -55,7 +55,7 @@ async function apiRequest(endpoint, options = {}) {
     const res = await fetch(url, { ...options, headers });
     const data = await res.json().catch(() => ({ success: false, message: 'Lỗi phản hồi từ server.' }));
 
-    if (res.status === 401) {
+    if (res.status === 401 && token && !endpoint.startsWith('/auth/')) {
         Auth.logout();
     }
 

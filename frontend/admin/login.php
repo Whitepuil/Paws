@@ -47,7 +47,7 @@
 </div>
 </div>
 
-<script src="/assets/js/app.js"></script>
+<script src="/assets/js/app.js?v=2"></script>
 <script>
     // Nếu đã đăng nhập admin rồi thì chuyển thẳng vào dashboard
     if (Auth.isLoggedIn() && Auth.isAdmin()) {

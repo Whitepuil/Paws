@@ -42,16 +42,17 @@ class User
 
     /**
      * login() : string (token)
+     * Hỗ trợ đăng nhập bằng username hoặc email.
      * So sánh bcrypt.compare(password, passwordHash). Nếu đúng -> cấp JWT { userId, role }.
      */
-    public function login(string $username, string $password): array
+    public function login(string $identifier, string $password): array
     {
-        $stmt = $this->db->prepare("SELECT * FROM User WHERE username = ?");
-        $stmt->execute([$username]);
+        $stmt = $this->db->prepare("SELECT * FROM User WHERE username = ? OR email = ? LIMIT 1");
+        $stmt->execute([$identifier, $identifier]);
         $user = $stmt->fetch();
 
         if (!$user) {
-            return ['success' => false, 'message' => 'Tên đăng nhập hoặc mật khẩu không đúng.'];
+            return ['success' => false, 'message' => 'Tên đăng nhập/email hoặc mật khẩu không đúng.'];
         }
 
         if (empty($user['passwordHash'])) {
@@ -59,7 +60,7 @@ class User
         }
 
         if (!password_verify($password, $user['passwordHash'])) {
-            return ['success' => false, 'message' => 'Tên đăng nhập hoặc mật khẩu không đúng.'];
+            return ['success' => false, 'message' => 'Tên đăng nhập/email hoặc mật khẩu không đúng.'];
         }
 
         return $this->issueAuthResult($user);
@@ -171,12 +172,12 @@ class User
     }
 
     /**
-     * Tạo mã OTP 6 số theo username (hiệu lực 5 phút, cooldown gửi lại 3 phút, tối đa 5 lần nhập sai)
+     * Tạo mã OTP 6 số theo username hoặc email (hiệu lực 5 phút, cooldown gửi lại 3 phút, tối đa 5 lần nhập sai)
      */
-    public function createPasswordResetOtpByUsername(string $username): array
+    public function createPasswordResetOtpByUsername(string $identifier): array
     {
-        $stmt = $this->db->prepare("SELECT userId, username, email, fullName, role, resetOtpExpiresAt FROM User WHERE username = ?");
-        $stmt->execute([$username]);
+        $stmt = $this->db->prepare("SELECT userId, username, email, fullName, role, resetOtpExpiresAt FROM User WHERE username = ? OR email = ? LIMIT 1");
+        $stmt->execute([$identifier, $identifier]);
         $user = $stmt->fetch();
 
         // Không tiết lộ tài khoản có tồn tại hay không (chống dò tài khoản/email)
@@ -216,6 +217,7 @@ class User
         return [
             'success' => true,
             'shouldSend' => true,
+            'username' => $user['username'],
             'email' => $user['email'],
             'fullName' => $user['fullName'],
             'maskedEmail' => self::maskEmail($user['email']),
@@ -225,14 +227,14 @@ class User
     }
 
     /**
-     * Kiểm tra mã OTP 6 số theo username (Bước 2 trước khi sang bước nhập mật khẩu mới)
+     * Kiểm tra mã OTP 6 số theo username hoặc email (Bước 2 trước khi sang bước nhập mật khẩu mới)
      */
-    public function verifyPasswordResetOtp(string $username, string $otp): array
+    public function verifyPasswordResetOtp(string $identifier, string $otp): array
     {
         $stmt = $this->db->prepare(
-            "SELECT userId, resetOtpHash, resetOtpExpiresAt, resetOtpAttempts FROM User WHERE username = ?"
+            "SELECT userId, resetOtpHash, resetOtpExpiresAt, resetOtpAttempts FROM User WHERE username = ? OR email = ? LIMIT 1"
         );
-        $stmt->execute([$username]);
+        $stmt->execute([$identifier, $identifier]);
         $user = $stmt->fetch();
 
         if (!$user || empty($user['resetOtpHash'])) {

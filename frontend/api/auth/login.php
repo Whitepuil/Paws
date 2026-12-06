@@ -8,11 +8,11 @@
 
 $input = getJsonInput();
 
-$username = trim($input['username'] ?? '');
+$username = trim($input['username'] ?? $input['identifier'] ?? '');
 $password = trim($input['password'] ?? '');
 
 if ($username === '' || $password === '') {
-    jsonError('Vui lòng nhập tên đăng nhập và mật khẩu.', 400);
+    jsonError('Vui lòng nhập tên đăng nhập/email và mật khẩu.', 400);
 }
 
 $userModel = new User();

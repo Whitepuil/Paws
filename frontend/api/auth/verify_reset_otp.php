@@ -5,11 +5,11 @@
  */
 
 $input = getJsonInput();
-$username = trim($input['username'] ?? '');
+$username = trim($input['username'] ?? $input['identifier'] ?? '');
 $otp = trim($input['otp'] ?? '');
 
 if ($username === '') {
-    jsonError('Thiếu tên tài khoản.', 400);
+    jsonError('Thiếu tên tài khoản hoặc email.', 400);
 }
 
 if (!preg_match('/^\d{6}$/', $otp)) {

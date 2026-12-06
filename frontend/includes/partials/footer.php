@@ -5,11 +5,10 @@
 <p class="font-body-sm text-body-sm text-on-tertiary-fixed-variant opacity-90">© 2026 Paws &amp; Petals. All rights reserved.</p>
 </div>
 <div class="col-span-1 md:col-span-3 flex flex-wrap gap-x-8 gap-y-4 md:justify-end font-body-sm text-body-sm">
-<a class="text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200" href="#">Privacy Policy</a>
-<a class="text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200" href="#">Terms of Service</a>
-<a class="text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200" href="#">Shipping Info</a>
-<a class="text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200" href="#">Contact Us</a>
-<a class="text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200" href="#">Careers</a>
+<a class="text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200" href="/products.php">Sản phẩm</a>
+<a class="text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200" href="/orders.php">Đơn hàng</a>
+<a class="text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200" href="/privacy.php">Chính sách bảo mật</a>
+<a class="text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200" href="/terms.php">Điều khoản dịch vụ</a>
 </div>
 </div>
 </footer>

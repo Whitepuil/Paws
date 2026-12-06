@@ -81,7 +81,7 @@ require_once __DIR__ . '/config/config.php';
 <body class="min-h-screen bg-surface-container-lowest text-on-background">
 <div class="flex min-h-screen">
 <div class="hidden lg:flex lg:w-1/2 relative bg-surface-variant overflow-hidden">
-<img alt="High-end pet boutique" class="absolute inset-0 w-full h-full object-cover" src="/uploads/bgr auth 2.jpg"/>
+<img alt="Paws &amp; Petals boutique" class="absolute inset-0 w-full h-full object-cover" src="/uploads/bgr-auth-2.webp"/>
 <div class="absolute inset-0 bg-black/20 mix-blend-multiply"></div>
 <div class="relative z-10 p-16 flex flex-col justify-end w-full h-full pb-[15%]">
 <div class="glass-panel p-8 rounded-2xl max-w-lg animate-fade-in-up">
@@ -111,8 +111,8 @@ require_once __DIR__ . '/config/config.php';
 <!-- Login Form -->
 <form class="space-y-5 animate-fade-in-up-delay-2" id="form-login" autocomplete="off" novalidate>
 <div>
-<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="login-username">Tên người dùng</label>
-<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="login-username" placeholder="Nhập tên đăng nhập" type="text"/>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="login-username">Tên đăng nhập hoặc Email</label>
+<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="login-username" placeholder="Nhập tên đăng nhập hoặc email" type="text"/>
 <p class="text-xs text-red-600 mt-1.5 hidden" id="err-login-username"></p>
 </div>
 <div>
@@ -120,7 +120,12 @@ require_once __DIR__ . '/config/config.php';
 <label class="block font-label-md text-label-md text-on-surface-variant" for="login-password">Mật khẩu</label>
 <button type="button" onclick="openForgotModal()" class="text-xs font-medium text-primary hover:underline">Quên mật khẩu?</button>
 </div>
-<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="login-password" placeholder="Nhập mật khẩu" type="password"/>
+<div class="relative">
+<input class="w-full h-12 pl-4 pr-12 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="login-password" placeholder="Nhập mật khẩu" type="password"/>
+<button type="button" onclick="togglePassword('login-password', this)" aria-label="Hiện hoặc ẩn mật khẩu" class="absolute inset-y-0 right-0 px-3.5 flex items-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
 <p class="text-xs text-red-600 mt-1.5 hidden" id="err-login-password"></p>
 </div>
 <p class="error-text" id="login-error"></p>
@@ -148,25 +153,25 @@ require_once __DIR__ . '/config/config.php';
 </div>
 <div>
 <label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="reg-password">Mật khẩu</label>
-<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="reg-password" placeholder="Tạo mật khẩu (ít nhất 6 ký tự)" type="password"/>
-<p class="text-xs text-red-600 mt-1.5 hidden" id="err-reg-password"></p>
+<div class="relative">
+<input class="w-full h-12 pl-4 pr-12 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="reg-password" placeholder="Tạo mật khẩu (ít nhất 6 ký tự)" type="password"/>
+<button type="button" onclick="togglePassword('reg-password', this)" aria-label="Hiện hoặc ẩn mật khẩu" class="absolute inset-y-0 right-0 px-3.5 flex items-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
 </div>
-<div>
-<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="reg-password-confirm">Xác nhận mật khẩu</label>
-<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring font-body-md text-body-md text-on-surface transition-all placeholder:text-outline" id="reg-password-confirm" placeholder="Nhập lại mật khẩu" type="password"/>
-<p class="text-xs text-red-600 mt-1.5 hidden" id="err-reg-password-confirm"></p>
+<p class="text-xs text-red-600 mt-1.5 hidden" id="err-reg-password"></p>
 </div>
 <p class="error-text" id="register-error"></p>
 <div class="pt-2">
 <button class="w-full h-14 bg-primary text-on-primary rounded-xl font-label-md text-label-md flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:premium-shadow shadow-md" type="submit" id="register-submit-btn">Tạo tài khoản</button>
 </div>
 <p class="font-label-sm text-label-sm text-secondary text-center mt-4 leading-relaxed">
-Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:underline transition-colors" href="#">Điều khoản dịch vụ</a> và <a class="text-primary hover:underline transition-colors" href="#">Chính sách bảo mật</a> của chúng tôi.
+Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:underline transition-colors" href="/terms.php">Điều khoản dịch vụ</a> và <a class="text-primary hover:underline transition-colors" href="/privacy.php">Chính sách bảo mật</a> của chúng tôi.
 </p>
 </form>
 
-<!-- Google Sign-In -->
-<div class="mt-6">
+<!-- Google Sign-In (chỉ hiển thị khi Google GSI render nút thành công) -->
+<div id="google-auth-section" class="max-h-0 overflow-hidden opacity-0 pointer-events-none transition-opacity duration-300">
 <div class="relative flex items-center justify-center my-5">
 <div class="border-t border-outline-variant/50 w-full"></div>
 <span class="bg-surface-container-lowest px-3 text-xs uppercase tracking-wider text-secondary whitespace-nowrap">Hoặc</span>
@@ -180,7 +185,7 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
      data-auto_prompt="false">
 </div>
 <div class="flex justify-center">
-<div class="g_id_signin"
+<div class="g_id_signin" id="google-signin-slot"
      data-type="standard"
      data-shape="rectangular"
      data-theme="outline"
@@ -197,7 +202,7 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
 </div>
 <footer class="w-full mt-8 pt-6 border-t border-outline-variant/30 flex flex-col items-center gap-2">
 <div class="flex gap-4 font-label-sm text-label-sm text-secondary">
-<a class="hover:text-primary transition-colors" href="#">Chính sách bảo mật</a><span>•</span><a class="hover:text-primary transition-colors" href="#">Điều khoản dịch vụ</a>
+<a class="hover:text-primary transition-colors" href="/privacy.php">Chính sách bảo mật</a><span>•</span><a class="hover:text-primary transition-colors" href="/terms.php">Điều khoản dịch vụ</a>
 </div>
 <p class="font-label-sm text-label-sm text-outline">© 2026 Paws &amp; Petals. All rights reserved.</p>
 </footer>
@@ -210,13 +215,13 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
       <span class="material-symbols-outlined">close</span>
     </button>
     <h3 class="text-xl font-bold text-on-background mb-1">Quên mật khẩu</h3>
-    <p class="text-sm text-secondary mb-5" id="forgot-subtitle">Nhập tên tài khoản cần khôi phục mật khẩu.</p>
+    <p class="text-sm text-secondary mb-5" id="forgot-subtitle">Nhập tên đăng nhập hoặc email cần khôi phục mật khẩu.</p>
 
-    <!-- Bước 1: Nhập Tên tài khoản -->
+    <!-- Bước 1: Nhập Tên đăng nhập hoặc Email -->
     <form id="form-forgot-step1" class="space-y-4" autocomplete="off" novalidate>
       <div>
-        <label class="block text-sm font-semibold text-on-surface-variant mb-1.5" for="forgot-username">Tên người dùng</label>
-        <input id="forgot-username" type="text" placeholder="Nhập tên đăng nhập của bạn" class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring text-sm text-on-surface"/>
+        <label class="block text-sm font-semibold text-on-surface-variant mb-1.5" for="forgot-username">Tên đăng nhập hoặc Email</label>
+        <input id="forgot-username" type="text" placeholder="Nhập tên đăng nhập hoặc email của bạn" class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring text-sm text-on-surface"/>
         <p class="text-xs text-red-600 mt-1.5 hidden" id="err-forgot-username"></p>
       </div>
       <p class="text-xs text-red-600 hidden" id="forgot-step1-error"></p>
@@ -245,12 +250,22 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
       </div>
       <div>
         <label class="block text-sm font-semibold text-on-surface-variant mb-1.5" for="forgot-new-password">Mật khẩu mới</label>
-        <input id="forgot-new-password" type="password" placeholder="Ít nhất 6 ký tự" class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring text-sm text-on-surface"/>
+        <div class="relative">
+          <input id="forgot-new-password" type="password" placeholder="Ít nhất 6 ký tự" class="w-full h-12 pl-4 pr-12 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring text-sm text-on-surface"/>
+          <button type="button" onclick="togglePassword('forgot-new-password', this)" aria-label="Hiện hoặc ẩn mật khẩu" class="absolute inset-y-0 right-0 px-3.5 flex items-center text-outline hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-[20px]">visibility</span>
+          </button>
+        </div>
         <p class="text-xs text-red-600 mt-1.5 hidden" id="err-forgot-new-password"></p>
       </div>
       <div>
         <label class="block text-sm font-semibold text-on-surface-variant mb-1.5" for="forgot-confirm-password">Xác nhận mật khẩu mới</label>
-        <input id="forgot-confirm-password" type="password" placeholder="Nhập lại mật khẩu mới" class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring text-sm text-on-surface"/>
+        <div class="relative">
+          <input id="forgot-confirm-password" type="password" placeholder="Nhập lại mật khẩu mới" class="w-full h-12 pl-4 pr-12 rounded-xl border border-outline-variant bg-surface-container-lowest input-focus-ring text-sm text-on-surface"/>
+          <button type="button" onclick="togglePassword('forgot-confirm-password', this)" aria-label="Hiện hoặc ẩn mật khẩu" class="absolute inset-y-0 right-0 px-3.5 flex items-center text-outline hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-[20px]">visibility</span>
+          </button>
+        </div>
         <p class="text-xs text-red-600 mt-1.5 hidden" id="err-forgot-confirm-password"></p>
       </div>
       <p class="text-xs text-red-600 hidden" id="forgot-step3-error"></p>
@@ -259,7 +274,7 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
   </div>
 </div>
 
-<script src="/assets/js/app.js"></script>
+<script src="/assets/js/app.js?v=2"></script>
 <script>
     function switchTab(tab) {
         const loginTab = document.getElementById('tab-login');
@@ -308,13 +323,45 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
         }
     }
 
+    function togglePassword(inputId, btn) {
+        const input = document.getElementById(inputId);
+        if (!input) return;
+        const isHidden = input.type === 'password';
+        input.type = isHidden ? 'text' : 'password';
+        const icon = btn && btn.querySelector('.material-symbols-outlined');
+        if (icon) icon.textContent = isHidden ? 'visibility_off' : 'visibility';
+    }
+
+    // Chỉ hiện khối "Hoặc + Google Sign-In" khi nút Google thực sự render được (tránh chữ "Hoặc" đứng một mình nếu script bị chặn)
+    (function initGoogleSectionVisibility() {
+        const section = document.getElementById('google-auth-section');
+        const slot = document.getElementById('google-signin-slot');
+        if (!section || !slot) return;
+
+        const revealIfRendered = () => {
+            if (slot.querySelector('iframe, div[role="button"]')) {
+                section.classList.remove('max-h-0', 'overflow-hidden', 'opacity-0', 'pointer-events-none');
+                section.classList.add('mt-6', 'opacity-100');
+                return true;
+            }
+            return false;
+        };
+
+        if (revealIfRendered()) return;
+        const observer = new MutationObserver(() => {
+            if (revealIfRendered()) observer.disconnect();
+        });
+        observer.observe(slot, { childList: true, subtree: true });
+        setTimeout(() => { revealIfRendered(); observer.disconnect(); }, 8000);
+    })();
+
     // Xoá sạch dữ liệu cũ trên form mỗi khi tải lại trang (F5 / back-forward cache)
     function clearAuthForms() {
         const fLogin = document.getElementById('form-login');
         const fReg = document.getElementById('form-register');
         if (fLogin) fLogin.reset();
         if (fReg) fReg.reset();
-        ['login-username', 'login-password', 'reg-name', 'reg-username', 'reg-email', 'reg-password', 'reg-password-confirm'].forEach((id) => {
+        ['login-username', 'login-password', 'reg-name', 'reg-username', 'reg-email', 'reg-password'].forEach((id) => {
             const el = document.getElementById(id);
             if (el) el.value = '';
             setFieldError(id, '');
@@ -324,7 +371,7 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
     document.addEventListener('DOMContentLoaded', clearAuthForms);
 
     const fieldValidators = {
-        'login-username': (v) => v.trim() === '' ? 'Vui lòng nhập tên người dùng.' : '',
+        'login-username': (v) => v.trim() === '' ? 'Vui lòng nhập tên đăng nhập hoặc email.' : '',
         'login-password': (v) => v === '' ? 'Vui lòng nhập mật khẩu.' : '',
         'reg-name': (v) => v.trim() === '' ? 'Vui lòng nhập họ và tên.' : '',
         'reg-username': (v) => {
@@ -344,12 +391,7 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
             if (v.length < 6) return 'Mật khẩu phải có ít nhất 6 ký tự.';
             return '';
         },
-        'reg-password-confirm': (v) => {
-            if (v === '') return 'Vui lòng xác nhận lại mật khẩu.';
-            if (v !== document.getElementById('reg-password').value) return 'Mật khẩu xác nhận không khớp.';
-            return '';
-        },
-        'forgot-username': (v) => v.trim() === '' ? 'Vui lòng nhập tên tài khoản.' : '',
+        'forgot-username': (v) => v.trim() === '' ? 'Vui lòng nhập tên đăng nhập hoặc email.' : '',
         'forgot-otp': (v) => {
             const t = v.trim();
             if (t === '') return 'Vui lòng nhập mã OTP 6 chữ số.';
@@ -446,7 +488,7 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
         const errorEl = document.getElementById('register-error');
         errorEl.style.display = 'none';
 
-        if (!validateFields(['reg-name', 'reg-username', 'reg-email', 'reg-password', 'reg-password-confirm'])) {
+        if (!validateFields(['reg-name', 'reg-username', 'reg-email', 'reg-password'])) {
             return;
         }
 
@@ -535,7 +577,7 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
         document.getElementById('form-forgot-step1').classList.remove('hidden');
         document.getElementById('form-forgot-step2').classList.add('hidden');
         document.getElementById('form-forgot-step3').classList.add('hidden');
-        document.getElementById('forgot-subtitle').textContent = 'Nhập tên tài khoản cần khôi phục mật khẩu.';
+        document.getElementById('forgot-subtitle').textContent = 'Nhập tên đăng nhập hoặc email cần khôi phục mật khẩu.';
         ['forgot-step1-error', 'forgot-step2-error', 'forgot-step3-error'].forEach((id) => document.getElementById(id).classList.add('hidden'));
         ['forgot-username', 'forgot-otp', 'forgot-new-password', 'forgot-confirm-password'].forEach((id) => setFieldError(id, ''));
     }
