@@ -1,7 +1,6 @@
 <?php
 /**
- * Middleware verifyToken / verifyAdminToken
- * Theo petshop_workflow.md mục Auth Service
+ * Middleware verifyToken / verifyAdminToken - Paws & Petals
  */
 
 /**

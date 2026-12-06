@@ -49,7 +49,7 @@
 </div>
 <h1 class="font-headline-lg text-headline-lg font-bold text-on-surface mb-4">Đặt hàng thành công!</h1>
 <p class="text-on-surface-variant font-body-lg text-body-lg max-w-xl mx-auto">
-    Cảm ơn bạn đã tin tưởng Petshop. Đơn hàng của bạn đang được xử lý và sẽ sớm được giao.
+    Cảm ơn bạn đã tin tưởng Paws &amp; Petals. Đơn hàng của bạn đang được xử lý và sẽ sớm được giao.
 </p>
 </section>
 
@@ -106,7 +106,7 @@
             <div class="space-y-5">
                 <div class="flex justify-between items-center py-2">
                     <span class="text-on-surface-variant font-body-md text-body-md">Mã đơn hàng</span>
-                    <span class="font-bold text-on-surface font-label-md text-label-md bg-surface-container px-3 py-1 rounded-lg">#PET-${String(order.orderId).padStart(6, '0')}</span>
+                    <span class="font-bold text-on-surface font-label-md text-label-md bg-surface-container px-3 py-1 rounded-lg">#PAWS-${String(order.orderId).padStart(6, '0')}</span>
                 </div>
                 <div class="border-t border-surface-variant"></div>
                 <div class="flex justify-between items-center py-2">

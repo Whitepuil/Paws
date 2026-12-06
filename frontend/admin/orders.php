@@ -153,7 +153,7 @@ function renderTable(orders) {
     tbody.innerHTML = orders.map(o => `
         <tr class="hover:bg-gray-50/50 transition-colors cursor-pointer" onclick="openOrderModal(${o.orderId})">
             <td class="px-6 py-4">
-                <p class="font-bold text-gray-900 text-sm">#PET-${String(o.orderId).padStart(6,'0')}</p>
+                <p class="font-bold text-gray-900 text-sm">#PAWS-${String(o.orderId).padStart(6,'0')}</p>
                 <p class="text-xs text-gray-400 mt-0.5">ID: ${o.orderId}</p>
             </td>
             <td class="px-6 py-4">
@@ -245,7 +245,7 @@ async function loadOrders() {
 
 // ── Cập nhật trạng thái đơn hàng ──────────────────────────
 async function updateStatus(orderId, newStatus) {
-    const code = `#PET-${String(orderId).padStart(6,'0')}`;
+    const code = `#PAWS-${String(orderId).padStart(6,'0')}`;
     const isCancel = newStatus === 'Cancelled';
     const ok = await showAdminConfirm({
         title: isCancel ? `Huỷ đơn hàng ${code}` : `Duyệt đơn hàng ${code}`,
@@ -278,7 +278,7 @@ async function updateStatus(orderId, newStatus) {
 async function openOrderModal(orderId) {
     document.getElementById('order-modal').classList.remove('hidden');
     document.body.style.overflow = 'hidden';
-    document.getElementById('modal-title').textContent = `Chi tiết đơn hàng #PET-${String(orderId).padStart(6,'0')}`;
+    document.getElementById('modal-title').textContent = `Chi tiết đơn hàng #PAWS-${String(orderId).padStart(6,'0')}`;
     document.getElementById('modal-content').innerHTML = '<p class="text-center text-gray-400 py-10">Đang tải...</p>';
 
     // Tìm order trong allOrders

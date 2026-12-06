@@ -8,7 +8,7 @@ services:
       - "80:80"
     environment:
       DB_HOST: db
-      DB_NAME: petshop_db
+      DB_NAME: paws_db
       DB_USER: root
       DB_PASS: "123456"
       APP_URL: ${APP_URL:-https://khuaai.netlify.app}
@@ -26,7 +26,7 @@ services:
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: "123456"
-      MYSQL_DATABASE: petshop_db
+      MYSQL_DATABASE: paws_db
     volumes:
       - db_data:/var/lib/mysql
       - ./frontend/database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro

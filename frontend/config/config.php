@@ -1,6 +1,6 @@
 <?php
 /**
- * Cấu hình chung của ứng dụng Petshop
+ * Cấu hình chung của ứng dụng Paws & Petals
  */
 
 error_reporting(E_ALL);
@@ -13,7 +13,7 @@ ini_set('error_log', __DIR__ . '/../php_errors.log');
 date_default_timezone_set('Asia/Ho_Chi_Minh');
 
 define('APP_NAME', 'Paws & Petals');
-define('JWT_SECRET', 'petshop_super_secret_key_2026_change_me');
+define('JWT_SECRET', getenv('JWT_SECRET') ?: 'paws_super_secret_key_2026_change_me');
 define('JWT_EXPIRE', 60 * 60 * 24);
 define('GOOGLE_CLIENT_ID', getenv('GOOGLE_CLIENT_ID') ?: '765710440163-qj78hj4jtlkfq30j6si88i7psblsv9sa.apps.googleusercontent.com');
 define('APP_URL', rtrim(getenv('APP_URL') ?: 'https://khuaai.netlify.app', '/'));

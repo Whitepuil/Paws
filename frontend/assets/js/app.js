@@ -1,5 +1,5 @@
 /**
- * app.js - Helper chung cho toàn bộ Frontend Petshop
+ * app.js - Helper chung cho toàn bộ Frontend Paws & Petals
  * Quản lý JWT token (localStorage), gọi API, cập nhật giao diện theo trạng thái đăng nhập
  */
 
@@ -10,17 +10,17 @@ const API_BASE = '/api';
 // ============================================================
 const Auth = {
     getToken() {
-        return localStorage.getItem('petshop_token');
+        return localStorage.getItem('paws_token');
     },
     setToken(token) {
-        localStorage.setItem('petshop_token', token);
+        localStorage.setItem('paws_token', token);
     },
     getUser() {
-        const raw = localStorage.getItem('petshop_user');
+        const raw = localStorage.getItem('paws_user');
         return raw ? JSON.parse(raw) : null;
     },
     setUser(user) {
-        localStorage.setItem('petshop_user', JSON.stringify(user));
+        localStorage.setItem('paws_user', JSON.stringify(user));
     },
     isLoggedIn() {
         return !!this.getToken();
@@ -30,8 +30,8 @@ const Auth = {
         return user && user.role === 'admin';
     },
     logout() {
-        localStorage.removeItem('petshop_token');
-        localStorage.removeItem('petshop_user');
+        localStorage.removeItem('paws_token');
+        localStorage.removeItem('paws_user');
         window.location.href = '/auth.php';
     },
 };

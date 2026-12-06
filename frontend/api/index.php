@@ -1,7 +1,7 @@
 <?php
 /**
  * API Router - /api/index.php
- * Điều hướng request REST API theo checklist trong petshop_workflow.md
+ * Điều hướng request REST API - Paws & Petals
  */
 
 require_once __DIR__ . '/../config/config.php';

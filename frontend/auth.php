@@ -199,7 +199,7 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
 <div class="flex gap-4 font-label-sm text-label-sm text-secondary">
 <a class="hover:text-primary transition-colors" href="#">Chính sách bảo mật</a><span>•</span><a class="hover:text-primary transition-colors" href="#">Điều khoản dịch vụ</a>
 </div>
-<p class="font-label-sm text-label-sm text-outline">© 2024 Paws &amp; Petals. All rights reserved.</p>
+<p class="font-label-sm text-label-sm text-outline">© 2026 Paws &amp; Petals. All rights reserved.</p>
 </footer>
 </div>
 </div>

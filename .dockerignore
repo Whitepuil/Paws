@@ -1,8 +1,13 @@
 .git
 .github
 .vscode
+.env
+*.pem
+client_secret_*.json
 docker-compose.yml
+docker-compose.prod.yml
 Dockerfile
-ai_studio_prompt.md
-frontend/backup-2026-07-02.tar.gz
+netlify.toml
+netlify-public
+sync-db-local.ps1
 frontend/php_errors.log

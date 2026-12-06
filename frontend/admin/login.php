@@ -5,7 +5,7 @@
 <?php include __DIR__ . '/../includes/partials/favicon.php'; ?>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Đăng nhập Admin | Petshop</title>
+<title>Đăng nhập Admin | Paws &amp; Petals</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@
 <div class="w-16 h-16 rounded-2xl bg-blue-600/20 flex items-center justify-center mb-4 border border-blue-600/30">
 <span class="material-symbols-outlined text-blue-500" style="font-size: 32px;">admin_panel_settings</span>
 </div>
-<h1 class="text-2xl font-bold text-white">Petshop Admin</h1>
+<h1 class="text-2xl font-bold text-white">Paws &amp; Petals Admin</h1>
 <p class="text-gray-400 text-sm mt-1">Đăng nhập để quản trị hệ thống</p>
 </div>
 

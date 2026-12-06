@@ -162,7 +162,7 @@ async function loadRequests(status) {
     tbody.innerHTML = res.data.map(r => `
         <tr class="hover:bg-gray-50/50 transition-colors">
             <td class="px-6 py-4">
-                <p class="font-bold text-gray-900">#PET-${String(r.orderId).padStart(6,'0')}</p>
+                <p class="font-bold text-gray-900">#PAWS-${String(r.orderId).padStart(6,'0')}</p>
                 <p class="text-xs text-gray-400">Request #${r.requestId}</p>
             </td>
             <td class="px-6 py-4">
@@ -192,7 +192,7 @@ async function loadRequests(status) {
 // ── Modal duyệt/từ chối ────────────────────────────────────
 function openReviewModal(request) {
     currentRequestId = request.requestId;
-    document.getElementById('rv-order-id').textContent  = '#PET-' + String(request.orderId).padStart(6,'0');
+    document.getElementById('rv-order-id').textContent  = '#PAWS-' + String(request.orderId).padStart(6,'0');
     document.getElementById('rv-customer').textContent  = request.userName;
     document.getElementById('rv-email').textContent     = request.userEmail;
     document.getElementById('rv-amount').textContent    = formatCurrency(request.totalAmount);

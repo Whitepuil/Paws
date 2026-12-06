@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Customer Management | Paws &amp; Petals Admin</title>
+<title>Quản lý Khách hàng | Paws &amp; Petals Admin</title>
 <?php include __DIR__ . '/../includes/partials/favicon.php'; ?>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -198,7 +198,7 @@ function renderOrderHistoryItem(order) {
     <div class="border border-gray-100 rounded-xl p-4 hover:border-gray-200 transition-colors">
         <div class="flex justify-between items-start gap-3 mb-2">
             <div>
-                <p class="font-bold text-sm text-gray-900">#PET-${String(order.orderId).padStart(6,'0')}</p>
+                <p class="font-bold text-sm text-gray-900">#PAWS-${String(order.orderId).padStart(6,'0')}</p>
                 <p class="text-xs text-gray-400 mt-0.5">${formatDateTime(order.orderDate)}</p>
             </div>
             ${orderStatusBadgeAdmin(order.status, order.cancelStatus)}

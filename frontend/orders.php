@@ -153,7 +153,7 @@ function renderOrder(order) {
         <div class="flex flex-wrap justify-between items-center gap-3 px-6 py-4 bg-gray-50 border-b border-gray-100">
             <div class="flex items-center gap-4">
                 <div>
-                    <p class="font-bold text-gray-900">#PET-${String(order.orderId).padStart(6,'0')}</p>
+                    <p class="font-bold text-gray-900">#PAWS-${String(order.orderId).padStart(6,'0')}</p>
                     <p class="text-xs text-gray-400 mt-0.5">${formatDateTime(order.orderDate)}</p>
                 </div>
                 ${orderStatusBadge(order.status, order.cancelStatus)}
@@ -201,7 +201,7 @@ async function loadOrders() {
 // ── Modal huỷ đơn ─────────────────────────────────────────
 function openCancelModal(orderId) {
     pendingCancelOrderId = orderId;
-    document.getElementById('modal-order-id').textContent = '#PET-' + String(orderId).padStart(6, '0');
+    document.getElementById('modal-order-id').textContent = '#PAWS-' + String(orderId).padStart(6, '0');
     document.getElementById('cancel-reason').value = '';
     document.getElementById('cancel-char-count').textContent = '0 / 500';
     document.getElementById('cancel-error').classList.add('hidden');

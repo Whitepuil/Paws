@@ -1,12 +1,11 @@
 -- ============================================
--- Petshop Database Schema
--- Theo petshop_workflow.md - Sơ đồ CSDL
+-- Paws & Petals Database Schema
 -- ============================================
 
 SET NAMES utf8mb4;
 
-CREATE DATABASE IF NOT EXISTS petshop_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE petshop_db;
+CREATE DATABASE IF NOT EXISTS paws_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE paws_db;
 
 -- Bảng User
 CREATE TABLE IF NOT EXISTS User (

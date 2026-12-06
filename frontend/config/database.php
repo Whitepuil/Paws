@@ -1,11 +1,10 @@
 <?php
 /**
- * Kết nối Database (PDO)
- * Theo petshop_workflow.md - Database component
+ * Kết nối Database (PDO) - Paws & Petals
  */
 
 define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
-define('DB_NAME', getenv('DB_NAME') ?: 'petshop_db');
+define('DB_NAME', getenv('DB_NAME') ?: 'paws_db');
 define('DB_USER', getenv('DB_USER') ?: 'root');
 define('DB_PASS', getenv('DB_PASS') ?: '123456');
 define('DB_CHARSET', 'utf8mb4');

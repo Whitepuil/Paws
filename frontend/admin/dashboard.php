@@ -33,7 +33,7 @@ function statusBadgeHtml($status) {
 <head>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Paws &amp; Petals | Admin Dashboard</title>
+<title>Tổng quan | Paws &amp; Petals Admin</title>
 <?php include __DIR__ . '/../includes/partials/favicon.php'; ?>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -172,7 +172,7 @@ tailwind.config = { darkMode:"class", theme:{ extend:{
                     <?php else: foreach ($recentOrders as $o): ?>
                     <tr class="hover:bg-gray-50 transition-colors cursor-pointer"
                         onclick="window.location.href='/admin/orders.php'">
-                        <td class="px-6 py-4 font-bold text-gray-900 text-sm">#PET-<?= str_pad($o['orderId'], 6, '0', STR_PAD_LEFT) ?></td>
+                        <td class="px-6 py-4 font-bold text-gray-900 text-sm">#PAWS-<?= str_pad($o['orderId'], 6, '0', STR_PAD_LEFT) ?></td>
                         <td class="px-6 py-4 text-gray-600 text-sm"><?= htmlspecialchars($o['fullName']) ?></td>
                         <td class="px-6 py-4 text-gray-500 text-sm"><?= date('d/m/Y H:i', strtotime($o['orderDate']) + 7*3600) ?></td>
                         <td class="px-6 py-4 font-semibold text-gray-900 text-sm"><?= number_format($o['totalAmount'], 0, ',', '.') ?>đ</td>
@@ -297,7 +297,7 @@ function renderModalOrders(orders) {
         <div class="border border-gray-100 rounded-xl p-5 hover:border-gray-200 hover:shadow-sm transition-all">
             <div class="flex flex-wrap justify-between items-start gap-3 mb-3">
                 <div class="flex items-center gap-3">
-                    <p class="font-bold text-gray-900">#PET-${String(o.orderId).padStart(6,'0')}</p>
+                    <p class="font-bold text-gray-900">#PAWS-${String(o.orderId).padStart(6,'0')}</p>
                     ${modalStatusBadge(o.status, o.cancelStatus)}
                 </div>
                 <p class="font-bold text-primary">${formatCurrency(o.totalAmount)}</p>
@@ -381,7 +381,7 @@ function closeOrdersModal() {
 
 // ── Duyệt đơn hàng ngay trong modal ──────────────────────
 async function quickUpdateStatus(orderId, newStatus) {
-    const code = `#PET-${String(orderId).padStart(6,'0')}`;
+    const code = `#PAWS-${String(orderId).padStart(6,'0')}`;
     const isCancel = newStatus === 'Cancelled';
     const ok = typeof showAdminConfirm === 'function'
         ? await showAdminConfirm({
