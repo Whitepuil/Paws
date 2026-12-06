@@ -36,7 +36,7 @@ function statusBadgeHtml($status) {
 <title>Tổng quan | Paws &amp; Petals Admin</title>
 <?php include __DIR__ . '/../includes/partials/favicon.php'; ?>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 <script id="tailwind-config">
 tailwind.config = { darkMode:"class", theme:{ extend:{
@@ -50,7 +50,7 @@ tailwind.config = { darkMode:"class", theme:{ extend:{
 }}}
 </script>
 <style>
-    body { font-family:'Inter',sans-serif; background-color:#f9fafb; }
+    body { font-family:'Be Vietnam Pro',sans-serif; background-color:#f9fafb; }
     .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; vertical-align:middle; }
     .admin-card { background:#fff; border:1px solid rgba(229,231,235,0.5); box-shadow:0 4px 6px -1px rgba(0,0,0,0.05); }
     .clickable-card { cursor:pointer; transition:all 0.2s; }

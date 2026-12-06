@@ -6,7 +6,7 @@
 <title>Quản lý Khách hàng | Paws &amp; Petals Admin</title>
 <?php include __DIR__ . '/../includes/partials/favicon.php'; ?>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 <script id="tailwind-config">
         tailwind.config = { darkMode: "class", theme: { extend: {
@@ -34,7 +34,7 @@
         }}}
     </script>
 <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f9fafb; }
+        body { font-family: 'Be Vietnam Pro', sans-serif; background-color: #f9fafb; }
         .nav-item-active { background-color: #2563eb; color: white; }
         .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
         .modal-backdrop { background: rgba(0,0,0,0.45); backdrop-filter: blur(2px); }

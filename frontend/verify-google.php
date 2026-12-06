@@ -14,9 +14,9 @@ $result = $userModel->verifyGoogleToken($token);
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Xác nhận tài khoản - Paws &amp; Petals</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 </head>
-<body class="min-h-screen bg-[#faf6f2] flex items-center justify-center p-6 font-['Inter',sans-serif]">
+<body class="min-h-screen bg-[#faf6f2] flex items-center justify-center p-6 font-['Be_Vietnam_Pro',sans-serif]">
 <div class="max-w-md w-full bg-white rounded-2xl shadow-lg border border-[#e7ded6] p-8 text-center">
 <?php if ($result['success']): ?>
     <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-green-100 text-green-700 flex items-center justify-center text-2xl font-bold">✓</div>

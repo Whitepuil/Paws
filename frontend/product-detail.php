@@ -25,7 +25,7 @@ function priceVnd($value) {
 <title><?= htmlspecialchars($product['name']) ?> - Paws &amp; Petals</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <script id="tailwind-config">
         tailwind.config = { darkMode: "class", theme: { extend: {
             "colors": {
@@ -45,7 +45,7 @@ function priceVnd($value) {
                 "on-secondary-container": "#6e6353","inverse-on-surface": "#f8efea","primary-fixed-dim": "#ffb596"
             },
             "borderRadius": {"DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","full": "9999px"},
-            "fontFamily": {"headline-lg": ["Inter"],"body-lg": ["Inter"],"label-md": ["Inter"],"body-md": ["Inter"],"headline-xl-mobile": ["Inter"],"headline-xl": ["Inter"],"headline-lg-mobile": ["Inter"],"label-sm": ["Inter"],"headline-md": ["Inter"],"body-sm": ["Inter"]},
+            "fontFamily": {"headline-lg": ["Be Vietnam Pro"],"body-lg": ["Be Vietnam Pro"],"label-md": ["Be Vietnam Pro"],"body-md": ["Be Vietnam Pro"],"headline-xl-mobile": ["Be Vietnam Pro"],"headline-xl": ["Be Vietnam Pro"],"headline-lg-mobile": ["Be Vietnam Pro"],"label-sm": ["Be Vietnam Pro"],"headline-md": ["Be Vietnam Pro"],"body-sm": ["Be Vietnam Pro"]},
             "fontSize": {
                 "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
                 "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
@@ -60,6 +60,7 @@ function priceVnd($value) {
             }
         }}}
     </script>
+<style>body { font-family: 'Be Vietnam Pro', sans-serif; }</style>
 </head>
 <body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
 

@@ -7,10 +7,10 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <title>Đăng nhập Admin | Paws &amp; Petals</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <style>
-    body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #111827 0%, #1f2937 100%); }
+    body { font-family: 'Be Vietnam Pro', sans-serif; background: linear-gradient(135deg, #111827 0%, #1f2937 100%); }
     .material-symbols-outlined { vertical-align: middle; }
     .error-text { color: #fca5a5; font-size: 13px; margin-top: 8px; display: none; }
 </style>

@@ -7,7 +7,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Điều khoản dịch vụ | Paws &amp; Petals</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
     tailwind.config = {
@@ -27,7 +27,7 @@
         }
     }
 </script>
-<style>body { font-family: 'Inter', sans-serif; }</style>
+<style>body { font-family: 'Be Vietnam Pro', sans-serif; }</style>
 </head>
 <body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col">
 

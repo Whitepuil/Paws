@@ -11,7 +11,7 @@ require_once __DIR__ . '/config/config.php';
 <title>Paws &amp; Petals - Đăng nhập / Đăng ký</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
         tailwind.config = {
@@ -41,7 +41,7 @@ require_once __DIR__ . '/config/config.php';
                         "outline": "#87736b", "tertiary-fixed": "#e5e2db", "on-surface": "#1e1b18"
                     },
                     "borderRadius": {"DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","full": "9999px"},
-                    "fontFamily": {"label-sm": ["Inter"],"body-lg": ["Inter"],"headline-lg": ["Inter"],"label-md": ["Inter"],"headline-xl": ["Inter"],"headline-xl-mobile": ["Inter"],"body-md": ["Inter"],"body-sm": ["Inter"],"headline-md": ["Inter"],"headline-lg-mobile": ["Inter"]},
+                    "fontFamily": {"label-sm": ["Be Vietnam Pro"],"body-lg": ["Be Vietnam Pro"],"headline-lg": ["Be Vietnam Pro"],"label-md": ["Be Vietnam Pro"],"headline-xl": ["Be Vietnam Pro"],"headline-xl-mobile": ["Be Vietnam Pro"],"body-md": ["Be Vietnam Pro"],"body-sm": ["Be Vietnam Pro"],"headline-md": ["Be Vietnam Pro"],"headline-lg-mobile": ["Be Vietnam Pro"]},
                     "fontSize": {
                         "label-sm": ["12px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
                         "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
@@ -66,7 +66,7 @@ require_once __DIR__ . '/config/config.php';
         }
     </script>
 <style>
-        body { font-family: 'Inter', sans-serif; background-color: #ffffff; }
+        body { font-family: 'Be Vietnam Pro', sans-serif; background-color: #ffffff; }
         .soft-shadow { box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.05); }
         .premium-shadow { box-shadow: 0 10px 25px -5px rgba(144, 69, 33, 0.2), 0 8px 10px -6px rgba(144, 69, 33, 0.1); }
         .input-focus-ring:focus { outline: none !important; border-color: #904521 !important; box-shadow: 0 0 0 3px rgba(144, 69, 33, 0.12) !important; --tw-ring-color: transparent !important; }

@@ -7,7 +7,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <title>Thanh toán an toàn | Paws &amp; Petals</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <script id="tailwind-config">
         tailwind.config = { darkMode: "class", theme: { extend: {
             "colors": {
@@ -31,6 +31,7 @@
         }}}
     </script>
 <style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; }
         .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
         .active-payment-card { border-color: #2563eb !important; background-color: #eff6ff !important; }
         .error-text { color: #ba1a1a; font-size: 13px; margin-top: 4px; display: none; }
@@ -502,9 +503,64 @@ async function submitOrder() {
 }
 
 // ============================================================
+// TỰ ĐỘNG ĐIỀN THÔNG TIN TỪ TÀI KHOẢN & ĐƠN HÀNG GẦN NHẤT
+// ============================================================
+async function prefillRecipientInfo() {
+    const user = Auth.getUser();
+    const nameEl = document.getElementById('recipient-name');
+    const emailEl = document.getElementById('customer-email');
+    const phoneEl = document.getElementById('customer-phone');
+    const detailEl = document.getElementById('address-detail');
+    const cityEl = document.getElementById('address-city');
+    const districtEl = document.getElementById('address-district');
+
+    if (user) {
+        if (nameEl && !nameEl.value.trim() && user.fullName) {
+            nameEl.value = user.fullName;
+        }
+        if (emailEl && !emailEl.value.trim() && user.email) {
+            emailEl.value = user.email;
+        }
+    }
+
+    // Nếu đã từng đặt hàng trước đó, tự điền thêm SĐT và địa chỉ gần nhất
+    try {
+        const res = await apiRequest('/orders');
+        if (res.success && Array.isArray(res.data) && res.data.length > 0) {
+            const latest = res.data[0];
+            if (phoneEl && !phoneEl.value.trim() && latest.customerPhone) {
+                phoneEl.value = latest.customerPhone;
+            }
+            if (latest.shippingAddress && detailEl && !detailEl.value.trim()) {
+                // Định dạng lưu: "Họ tên - Địa chỉ cụ thể, Quận/Huyện, Tỉnh/TP"
+                const raw = String(latest.shippingAddress);
+                const afterDash = raw.includes(' - ') ? raw.split(' - ').slice(1).join(' - ') : raw;
+                const parts = afterDash.split(',').map((s) => s.trim()).filter(Boolean);
+                if (parts.length >= 3) {
+                    const cityVal = parts[parts.length - 1];
+                    const distVal = parts[parts.length - 2];
+                    const detailVal = parts.slice(0, parts.length - 2).join(', ');
+                    detailEl.value = detailVal;
+                    if (cityEl && Array.from(cityEl.options).some((o) => o.value === cityVal)) {
+                        cityEl.value = cityVal;
+                        onProvinceChange();
+                        if (districtEl && Array.from(districtEl.options).some((o) => o.value === distVal)) {
+                            districtEl.value = distVal;
+                        }
+                    }
+                }
+            }
+        }
+    } catch (e) {
+        // Bỏ qua nếu không lấy được lịch sử đơn hàng
+    }
+}
+
+// ============================================================
 // KHỞI CHẠY
 // ============================================================
 initProvinceSelect();
+prefillRecipientInfo();
 loadCheckoutSummary();
 </script>
 </body>

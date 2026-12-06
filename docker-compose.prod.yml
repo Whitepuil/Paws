@@ -6,6 +6,8 @@ services:
     restart: unless-stopped
     ports:
       - "80:80"
+    volumes:
+      - ./frontend/uploads:/var/www/html/uploads
     environment:
       DB_HOST: db
       DB_NAME: paws_db
