@@ -469,6 +469,11 @@ Bằng việc đăng ký, bạn đồng ý với <a class="text-primary hover:un
         if (!res.success) {
             errorEl.textContent = res.message || 'Đăng nhập thất bại.';
             errorEl.style.display = 'block';
+            const pwInput = document.getElementById('login-password');
+            if (pwInput) {
+                pwInput.value = '';
+                pwInput.focus();
+            }
             return;
         }
 

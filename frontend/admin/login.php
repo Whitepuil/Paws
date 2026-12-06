@@ -77,6 +77,11 @@
         if (!res.success) {
             errorEl.textContent = res.message || 'Đăng nhập thất bại.';
             errorEl.style.display = 'block';
+            const pwInput = document.getElementById('admin-password');
+            if (pwInput) {
+                pwInput.value = '';
+                pwInput.focus();
+            }
             return;
         }
 
